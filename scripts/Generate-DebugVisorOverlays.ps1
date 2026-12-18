@@ -1,4 +1,4 @@
-param([string]$TextureDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Mod/Textures/ZenithFrame/Frames/Debug/TestFrame'))
+param([string]$TextureDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Mod/Textures/Wartroopers/Chassis/Debug/TestWartrooper'))
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 

@@ -1,4 +1,4 @@
-param([string]$TextureDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Mod/Textures/ZenithFrame/Frames/Debug/TestFrame'))
+param([string]$TextureDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'Mod/Textures/Wartroopers/Chassis/Debug/TestWartrooper'))
 $ErrorActionPreference = 'Stop'
 
 # Development masks only: paint each layer's dominant flat panel tone and keep outlines fixed.
@@ -11,7 +11,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 
-public static class ZenithDebugMaskWriter
+public static class WartrooperDebugMaskWriter
 {
     public static void Write(string sourcePath)
     {
@@ -21,7 +21,7 @@ public static class ZenithDebugMaskWriter
         using (var mask = new Bitmap(source.Width, source.Height, PixelFormat.Format32bppArgb))
         {
             if (source.Width != 1024 || source.Height != 1024)
-                throw new InvalidOperationException("Expected a 1024x1024 Frame canvas: " + name);
+                throw new InvalidOperationException("Expected a 1024x1024 Wartrooper canvas: " + name);
             var rect = new Rectangle(0, 0, source.Width, source.Height);
             var sourceData = source.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
             var maskData = mask.LockBits(rect, ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
@@ -85,5 +85,5 @@ public static class ZenithDebugMaskWriter
 $sources = @(Get-ChildItem -LiteralPath $TextureDir -File -Filter '*.png' |
     Where-Object { $_.BaseName -match '^(Torso|Head|Helmet|Shoulder)_(South|Sides|North)$' })
 if ($sources.Count -ne 12) { throw "Expected 12 source layers, found $($sources.Count)" }
-foreach ($source in $sources) { [ZenithDebugMaskWriter]::Write($source.FullName) }
+foreach ($source in $sources) { [WartrooperDebugMaskWriter]::Write($source.FullName) }
 Write-Host "Generated $($sources.Count) aligned development livery masks"

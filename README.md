@@ -1,16 +1,25 @@
-# ZENITH FRAME: RIMWARD - Mecha Warfare
+# WARTROOPERS: Manned Mecha Warfare
 
-Experimental RimWorld 1.6 mod for pilotable humanoid Frames. The map actor is a
+An original RimWorld 1.6 mod for humanoid, manned combat machines called Wartroopers. The map actor is a
 real Pawn; the exact real pilot is physically held by the cockpit. Physical
 modules, equipment, health, jobs and native rendering provide the machine.
 
-The current content is development proof: Debug Frame, weapons, Reactor/Weak
+The current content is development proof: Debug Wartrooper, weapons, Reactor/Weak
 Cell, Helmet, Shoulder System, Mobility Booster, Shield, Beam Sword and Overdrive.
 The Reactor is a static addon-capacity fixture, not final core power simulation.
 Production chassis, research, general faction integration and balance are later
 milestones.
 
-Frames do not use Mechanitors, bandwidth, Overseers or command range. Harmony
+Wartroopers are a standalone addition to planetary warfare in the RimWorld
+setting. A colony can field them, recover them from the battlefield, or rely on
+infantry and anti-mecha tactics.
+
+This identity-only rebrand uses a new package ID (`gyugaze.wartroopers`),
+assembly, DefNames and serialization keys. Earlier experimental saves are not
+migrated; use a fresh colony for validation. The pre-rebrand test evidence stays
+in Git history and the archived reports.
+
+Wartroopers do not use Mechanitors, bandwidth, Overseers or command range. Harmony
 is the core runtime dependency (brrainz.harmony); it is not bundled. DLC is
 optional. VEF support is a separate explicit framework package mode.
 
@@ -24,7 +33,7 @@ dotnet run --project Tests/Policy -c Release
 ./scripts/Build.ps1 -RimWorldDir 'G:/SteamLibrary/steamapps/common/RimWorld' -PackageMode WithVEF -Clean
 ```
 
-The package is under artifacts/ZenithFrame. CoreOnly contains no adapter and makes
+The package is under artifacts/Wartroopers. CoreOnly contains no adapter and makes
 no adapter load-folder claim. WithVEF requires its reference and output DLL.
 Neither mode includes game assemblies, Harmony, test assemblies or external mods.
 
@@ -40,7 +49,7 @@ does not modify normal saves or the user's active mod list.
 
 WithInstalledTrackers loads installed Royalty/Biotech in that same process.
 WithVEF loads the installed framework and its test probe in that same process.
-Optional CanaryDir loads an available external canary without modifying Zenith.
+Optional CanaryDir loads an available external canary without modifying Wartrooper.
 Full/Smoke/phase/save-load/DLC/ability matrices are retired from the active loop.
 
 See [VALIDATION.md](docs/VALIDATION.md) for current coverage and historical evidence.
@@ -49,9 +58,9 @@ Current results must come from the current candidate, not old matrix records.
 ## Compatibility architecture and boundaries
 
 See [ARCHITECTURE.md](docs/ARCHITECTURE.md) and
-[COMPATIBILITY_CORE.md](docs/COMPATIBILITY_CORE.md). Frame-native execution and
+[COMPATIBILITY_CORE.md](docs/COMPATIBILITY_CORE.md). Wartrooper-native execution and
 pilot-owned state are the contracts. Ordinary Pawn APIs are preferred, but exact
-thingClass XML injection and humanlike-only mods can still exclude Frames.
+thingClass XML injection and humanlike-only mods can still exclude Wartroopers.
 
 The retained subclass preserves local lifecycle safety. The contained pilot
 ticks through ordinary Pawn temporal simulation while independent jobs are
@@ -68,5 +77,5 @@ Use a disposable colony and the user's actual mod list.
 - Save/reload while embarked and after moving a cooldown-bearing module.
 - Down/death ejection, off-map removal and exact pilot/item identity.
 - Queued, blocked, active and cancelled module service; reconstruction target/cost.
-- Frame-vs-Frame combat and desired movement/order canaries.
-- Native Frame tab, paint controls, side popups and portrait fit with UI scaling.
+- Wartrooper-vs-Wartrooper combat and desired movement/order canaries.
+- Native Wartrooper tab, paint controls, side popups and portrait fit with UI scaling.

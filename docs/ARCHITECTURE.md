@@ -1,26 +1,27 @@
-# Implemented Frame core architecture
+# Implemented Wartrooper core architecture
 
-This is the compatibility-first candidate on `refactor/compatibility-first-frame-core`,
-from accepted UI baseline `bd2692cc16004c10d90c111f49ca23df1d0682a3`.
+This is the implemented compatibility-first baseline, now renamed to Wartroopers.
+The prior UI baseline was `bd2692cc16004c10d90c111f49ca23df1d0682a3`.
+Existing behavior is preserved; a fresh runtime acceptance is still required.
 See [COMPATIBILITY_CORE.md](COMPATIBILITY_CORE.md) for the subclass spike,
 framework API evidence, canary source snapshots and concrete boundaries.
 
 ## Identity and custody
 
-The map actor remains a real `FramePawn : Pawn`. `FrameIdentity` recognizes
+The map actor remains a real `WartrooperPawn : Pawn`. `WartrooperIdentity` recognizes
 the cockpit comp as the explicit machine marker at shared execution boundaries.
 The subclass keeps local pre-death/destruction custody, map exit, label, draft
 persistence, control ticking and command filtering. Replacing those hooks would
 add several global lifecycle interceptions. Exact-class XML comp injection by
 some mods remains a potential boundary. Current RunAndGun delivers its comp through BasePawn inheritance, as observed live.
 
-`CompPilotableMech` deep-owns the exact pilot in one `ThingOwner<Pawn>`.
+`CompPilotableWartrooper` deep-owns the exact pilot in one `ThingOwner<Pawn>`.
 Boarding stops independent pilot jobs, despawns the Pawn and restores map custody
 in finally if transfer fails. Disembark cancels targeting before dropping the
 same Pawn. Downing ejects through the comp; Kill/Destroy eject before destructive
 base cleanup. Off-map failures transfer to the explicit `PilotRecovery` owner.
 Map removal detaches nested pilots before vanilla recursive snapshots. World
-exit retains free player pilots through their outer Frame; hostile world cleanup
+exit retains free player pilots through their outer Wartrooper; hostile world cleanup
 keeps the existing explicit discard contract.
 
 No pilot clone, proxy Pawn, copied skill tracker, saved machine HP or parallel
@@ -49,22 +50,22 @@ service lock and physical stun. Player/hostile control, combat orders, intrinsic
 module and pilot abilities, ordinary Verb execution and melee retaliation use
 that action contract. Service cancels in-flight action without ejecting the pilot.
 
-The provider filter accepts generic drafted-only semantics, explicit Zenith
+The provider filter accepts generic drafted-only semantics, explicit Wartrooper
 providers and the two stock rescue/capture carry exceptions. Unknown undrafted
 providers still need an explicit contract because the native provider API does
 not declare the resulting job. The ordered-job and StartJob boundaries accept
 movement, combat, carry, exact owned abilities and explicitly declared
-FrameJobExtension capabilities; human labor/social/survival remains blocked.
+WartrooperJobExtension capabilities; human labor/social/survival remains blocked.
 Equipment category/family policy also guards Pawn_EquipmentTracker.AddEquipment,
 before its ownership mutation.
 
 ## Abilities
 
-The pilot owns the original Ability, cooldown and psychic resources. The Frame
+The pilot owns the original Ability, cooldown and psychic resources. The Wartrooper
 supplies the original Verb's physical caster and runs the original cast Job.
 Logical self targets survive in job target C and resolve to the pilot at
 activation. Target validation, AOE enumeration and targeting origin explicitly
-use the Frame. All five old global spatial/control projection getters are gone.
+use the Wartrooper. All five old global spatial/control projection getters are gone.
 Two stable vanilla Psycast method call sites adapt cast-VFX map access; ordinary
 Pawn getters remain truthful.
 
@@ -73,7 +74,7 @@ Jump/ConsumeLeap and custom effects assuming a spawned logical owner are concret
 boundaries. Supported ordinary local abilities use native commands/jobs/effects.
 
 The optional VEF adapter uses framework Caster/CasterPawn, StartAbilityJob,
-IsEnabledForPawn and JobDriver_CastAbilityOnce.CompAbilities. The Frame does not
+IsEnabledForPawn and JobDriver_CastAbilityOnce.CompAbilities. The Wartrooper does not
 own a CompAbilities. VPE's generated-lambda transpiler was removed. Framework
 warmup extensions which require the actor to own the logical component are
 blocked while embarked; VPE's normal psycast warmup is in that unsupported set.
@@ -82,7 +83,7 @@ blocked while embarked; VPE's normal psycast warmup is in that unsupported set.
 
 Weapon stays solely in Pawn equipment. Head, Shoulder, Offhand, Utility and Power
 have exact deep ThingOwners. Install/remove finally restores detached Things to
-their original map, the Frame map or explicit Frame inventory custody. A
+their original map, the Wartrooper map or explicit Wartrooper inventory custody. A
 replacement failure preserves both incoming and outgoing identities and restores
 the outgoing slot when possible. Exceptions propagate.
 
@@ -94,7 +95,7 @@ another part. Old queued debug jobs without this metadata are rejected.
 Service preserves enqueue preference but skips temporarily inaccessible/reserved
 orders. Blocked exact requests remain queued. UI distinguishes Queued, Blocked and
 Servicing. Docking stays position-derived and gives the definition's fivefold
-boarding/work multiplier; it never contains a Frame.
+boarding/work multiplier; it never contains a Wartrooper.
 
 Real Pawn anatomy remains authoritative. Torso/Core destruction is fatal;
 Head/Cockpit/Moving loss is disabling. Only resolved positive Cockpit injury
@@ -114,11 +115,11 @@ material safety remain unchanged. Structural visibility covers the implemented
 Torso/Head/Helmet/Shoulder rules; complete independent limb-disappearance art is
 not implemented.
 
-The accepted 620x520 Frame layout and 520x420 paint composition remain.
-Popups capture the bounds of the GUI group actually drawing the Frame tab and
+The accepted 620x520 Wartrooper layout and 520x420 paint composition remain.
+Popups capture the bounds of the GUI group actually drawing the Wartrooper tab and
 use native TabRect as fallback. Side placement and screen clipping use effective
 UI coordinates. Portrait zoom is a small chassis authoring parameter, with the
-Debug Frame's existing 0.43 retained. A UI overhaul replacing the tab altogether
+Debug Wartrooper's existing 0.43 retained. A UI overhaul replacing the tab altogether
 cannot be supported by geometry alone.
 
 ## Packaging and validation

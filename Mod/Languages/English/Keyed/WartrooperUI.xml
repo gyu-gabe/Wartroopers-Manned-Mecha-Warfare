@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WT_WartrooperTab>Wartrooper</WT_WartrooperTab>
+  <WT_WartrooperSection>WARTROOPER</WT_WartrooperSection>
+  <WT_PilotSection>PILOT</WT_PilotSection>
+  <WT_LoadoutSection>LOADOUT</WT_LoadoutSection>
+  <WT_StatusSection>STATUS</WT_StatusSection>
+  <WT_WartrooperName>Wartrooper</WT_WartrooperName>
+  <WT_Chassis>Chassis</WT_Chassis>
+  <WT_OperationalState>Operational state</WT_OperationalState>
+  <WT_Integrity>Integrity</WT_Integrity>
+  <WT_Moving>Moving</WT_Moving>
+  <WT_Manipulation>Manipulation</WT_Manipulation>
+  <WT_Sight>Sight</WT_Sight>
+  <WT_PilotHealth>Health</WT_PilotHealth>
+  <WT_Consciousness>Consciousness</WT_Consciousness>
+  <WT_BleedRate>Bleeding</WT_BleedRate>
+  <WT_WartrooperHealth>Wartrooper health</WT_WartrooperHealth>
+  <WT_WartrooperActionsTip>These actions operate on the selected physical chassis.</WT_WartrooperActionsTip>
+  <WT_InspectPilot>Inspect pilot</WT_InspectPilot>
+  <WT_AddonPower>Addon power</WT_AddonPower>
+  <WT_Required>required</WT_Required>
+  <WT_Available>available</WT_Available>
+  <WT_WartrooperAbilities>Wartrooper abilities</WT_WartrooperAbilities>
+  <WT_PilotAbilities>Pilot abilities</WT_PilotAbilities>
+  <WT_Acquisition>Acquisition</WT_Acquisition>
+  <WT_Recoverable>Disabled chassis - recoverable</WT_Recoverable>
+  <WT_Hackable>Hackable</WT_Hackable>
+  <WT_Powered>Powered</WT_Powered>
+  <WT_Unpowered>UNPOWERED</WT_Unpowered>
+  <WT_Contained>Contained in cockpit</WT_Contained>
+  <WT_InformationUnavailable>Information is no longer available.</WT_InformationUnavailable>
+  <WT_State_Unpiloted>Unpiloted</WT_State_Unpiloted>
+  <WT_State_Operational>Operational</WT_State_Operational>
+  <WT_State_Drafted>Drafted</WT_State_Drafted>
+  <WT_State_HostileOperational>Hostile operational</WT_State_HostileOperational>
+  <WT_State_Disabled>Disabled</WT_State_Disabled>
+  <WT_State_Downed>Downed</WT_State_Downed>
+  <WT_State_Destroyed>Destroyed</WT_State_Destroyed>
+</LanguageData>
