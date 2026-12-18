@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net472</TargetFramework><AssemblyName>ZenithFrame.RuntimeTests</AssemblyName></PropertyGroup>
-  <ItemGroup><ProjectReference Include="../../Source/ZenithFrame/ZenithFrame.csproj" /></ItemGroup>
+  <PropertyGroup><TargetFramework>net472</TargetFramework><AssemblyName>Wartroopers.RuntimeTests</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../Source/Wartroopers/Wartroopers.csproj" /></ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine.ScreenCaptureModule">
       <HintPath>$(RimWorldDir)/RimWorldWin64_Data/Managed/UnityEngine.ScreenCaptureModule.dll</HintPath>

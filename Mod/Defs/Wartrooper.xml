@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BasePawn">
+    <defName>WT_DebugWartrooper</defName>
+    <label>debug Wartrooper</label>
+    <description>Experimental humanoid pilotable Wartrooper. Requires one colonist pilot. Board by selecting the pilot and right-clicking the Wartrooper; once piloted, control it like a drafted pawn.</description>
+    <thingClass>Wartroopers.WartrooperPawn</thingClass>
+    <modExtensions>
+      <li Class="Wartroopers.WartrooperDamageExtension"><pilotTraumaFraction>0.5</pilotTraumaFraction></li>
+      <li Class="Wartroopers.WartrooperChassisVisualExtension">
+        <worldDrawSize>3.5</worldDrawSize><visualFamily>debug-testwartrooper</visualFamily><portraitZoom>0.43</portraitZoom>
+        <defaultPrimary>(1,1,1,1)</defaultPrimary><defaultSecondary>(1,1,1,1)</defaultSecondary><defaultVisor>(1,1,1,1)</defaultVisor>
+        <torso><south>Wartroopers/Chassis/Debug/TestWartrooper/Torso_South</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Torso_Sides</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Torso_North</north></torso>
+        <head><south>Wartroopers/Chassis/Debug/TestWartrooper/Head_South</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Head_Sides</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Head_North</north></head>
+        <headVisor><south>Wartroopers/Chassis/Debug/TestWartrooper/Head_South_v</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Head_Sides_v</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Head_North_v</north></headVisor>
+      </li>
+      <li Class="Wartroopers.WartrooperServiceExtension">
+        <reconstructionMaterial>Steel</reconstructionMaterial>
+        <reconstructionMaterialPerPartHp>0.1</reconstructionMaterialPerPartHp>
+        <reconstructionWorkPerPartHp>30</reconstructionWorkPerPartHp>
+        <repairWorkPerDamage>60</repairWorkPerDamage>
+        <serviceWork>600</serviceWork>
+        <hackingDefence>1200</hackingDefence>
+        <normalBoardingTicks>300</normalBoardingTicks>
+        <dockingSpeedMultiplier>5</dockingSpeedMultiplier>
+        <dockingStorageRadius>12</dockingStorageRadius>
+      </li>
+    </modExtensions>
+    <inspectorTabs><li>Wartroopers.ITab_WartrooperVisual</li></inspectorTabs>
+    <statBases>
+      <MoveSpeed>4.7</MoveSpeed><MarketValue>1000</MarketValue>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <Flammability>0</Flammability><MeatAmount>0</MeatAmount>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin><ComfyTemperatureMax>250</ComfyTemperatureMax>
+      <PsychicSensitivity>0</PsychicSensitivity><ToxicResistance>1</ToxicResistance>
+      <InjuryHealingFactor>0</InjuryHealingFactor>
+    </statBases>
+    <race>
+      <intelligence>ToolUser</intelligence><fleshType>WT_WartrooperMechanical</fleshType><body>WT_HumanoidWartrooperBody</body>
+      <trainability>None</trainability>
+      <hideTrainingTab>true</hideTrainingTab>
+      <thinkTreeMain>WT_WartrooperIdle</thinkTreeMain><thinkTreeConstant>WT_WartrooperConstant</thinkTreeConstant>
+      <hasGenders>false</hasGenders><needsRest>false</needsRest><foodType>None</foodType>
+      <baseBodySize>1.5</baseBodySize><baseHealthScale>2</baseHealthScale><lifeExpectancy>2500</lifeExpectancy>
+      <renderTree>WT_WartrooperModular</renderTree>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <lifeStageAges><li><def>MechanoidFullyFormed</def><minAge>0</minAge></li></lifeStageAges>
+    </race>
+    <tools>
+      <li>
+        <id>WT_WartrooperStrike</id>
+        <label>Wartrooper strike</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>12</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="Wartroopers.CompProperties_PilotableWartrooper" />
+      <li Class="Wartroopers.CompProperties_WartrooperLivery" />
+      <li Class="Wartroopers.CompProperties_WartrooperLoadout">
+        <weaponCapacity>1</weaponCapacity>
+        <utilityCapacity>1</utilityCapacity>
+        <powerCapacity>1</powerCapacity>
+        <headCapacity>1</headCapacity>
+        <shoulderCapacity>1</shoulderCapacity>
+        <offhandCapacity>1</offhandCapacity>
+        <defaultWeapon>WT_DebugRifle</defaultWeapon>
+        <defaultPower>WT_DebugReactor</defaultPower>
+        <developmentWeapons><li>WT_DebugRifle</li><li>WT_DebugHeavyRifle</li></developmentWeapons>
+        <developmentUtilities><li>WT_DebugMobilityBooster</li></developmentUtilities>
+        <developmentPowerSources><li>WT_DebugReactor</li><li>WT_DebugWeakPowerCell</li><li>WT_DebugHighOutputReactor</li></developmentPowerSources>
+        <developmentHeads><li>WT_DebugSensorHelmet</li></developmentHeads>
+        <developmentShoulders><li>WT_DebugShoulderSystem</li></developmentShoulders>
+        <developmentOffhands><li>WT_DebugBeamSwordOffhand</li><li>WT_DebugShieldOffhand</li></developmentOffhands>
+      </li>
+      <li Class="Wartroopers.CompProperties_WartrooperRecovery" />
+      <li Class="Wartroopers.CompProperties_WartrooperHacking" />
+      <li Class="Wartroopers.CompProperties_WartrooperService" />
+    </comps><butcherProducts><Steel>20</Steel></butcherProducts>
+  </ThingDef>
+  <PawnKindDef>
+    <defName>WT_DebugWartrooper</defName><label>debug Wartrooper</label><race>WT_DebugWartrooper</race><combatPower>150</combatPower>
+    <abilities><li>WT_DebugWartrooperOverdrive</li></abilities>
+    <lifeStages><li><bodyGraphicData><texPath>Wartroopers/Chassis/Debug/TestWartrooper/Torso_South</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>3.5</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <ThinkTreeDef>
+    <defName>WT_WartrooperIdle</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="Wartroopers.ThinkNode_Conditional_OperationalPlayerWartrooper">
+          <subNodes><li Class="Wartroopers.JobGiver_WartrooperPlayerCombatWait" /></subNodes>
+        </li>
+        <li Class="Wartroopers.ThinkNode_Conditional_OperationalHostileWartrooper">
+          <subNodes>
+            <li Class="ThinkNode_ConditionalHasLordDuty">
+              <subNodes><li Class="ThinkNode_Duty" /></subNodes>
+            </li>
+            <li Class="Wartroopers.JobGiver_WartrooperPilotAbility" />
+            <li Class="JobGiver_AIFightEnemies">
+              <targetAcquireRadius>65</targetAcquireRadius>
+              <targetKeepRadius>72</targetKeepRadius>
+              <chaseTarget>true</chaseTarget>
+              <humanlikesOnly>false</humanlikesOnly>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="Wartroopers.JobGiver_WartrooperIdle" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+  <ThinkTreeDef><defName>WT_WartrooperConstant</defName><thinkRoot Class="ThinkNode_Priority" /></ThinkTreeDef>
+  <JobDef><defName>WT_BoardWartrooper</defName><driverClass>Wartroopers.JobDriver_BoardWartrooper</driverClass><reportString>Boarding TargetA.</reportString></JobDef>
+  <JobDef><defName>WT_WartrooperIdleJob</defName><driverClass>Wartroopers.JobDriver_WartrooperIdle</driverClass><reportString>Inactive.</reportString></JobDef>
+  <JobDef><defName>WT_HackWartrooper</defName><driverClass>Wartroopers.JobDriver_HackWartrooper</driverClass><reportString>Hacking TargetA.</reportString></JobDef>
+  <JobDef><defName>WT_WartrooperPilotSelfTend</defName><driverClass>Wartroopers.JobDriver_WartrooperPilotSelfTend</driverClass><reportString>Pilot self-tending inside TargetA.</reportString></JobDef>
+  <JobDef><defName>WT_RepairWartrooper</defName><driverClass>Wartroopers.JobDriver_RepairWartrooper</driverClass><reportString>Repairing TargetA.</reportString></JobDef>
+  <JobDef><defName>WT_ReconstructWartrooperPart</defName><driverClass>Wartroopers.JobDriver_ReconstructWartrooperPart</driverClass><reportString>Reconstructing TargetA.</reportString></JobDef>
+  <JobDef><defName>WT_ServiceWartrooperModule</defName><driverClass>Wartroopers.JobDriver_ServiceWartrooperModule</driverClass><reportString>Servicing TargetA.</reportString></JobDef>
+
+  <WorkGiverDef>
+    <defName>WT_ReconstructWartrooper</defName><label>reconstruct Wartrooper</label><giverClass>Wartroopers.WorkGiver_ReconstructWartrooper</giverClass>
+    <workType>Construction</workType><priorityInType>96</priorityInType><verb>reconstruct</verb><gerund>reconstructing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities><scanThings>true</scanThings><directOrderable>true</directOrderable>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>WT_RepairWartrooper</defName><label>repair Wartrooper</label><giverClass>Wartroopers.WorkGiver_RepairWartrooper</giverClass>
+    <workType>Construction</workType><priorityInType>95</priorityInType><verb>repair</verb><gerund>repairing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities><scanThings>true</scanThings><directOrderable>true</directOrderable>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>WT_ServiceWartrooperModule</defName><label>service Wartrooper module</label><giverClass>Wartroopers.WorkGiver_ServiceWartrooperModule</giverClass>
+    <workType>Construction</workType><priorityInType>94</priorityInType><verb>service</verb><gerund>servicing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities><scanThings>true</scanThings><directOrderable>true</directOrderable>
+  </WorkGiverDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>WT_WartrooperDockingBay</defName><label>Wartrooper docking bay</label>
+    <description>A standable 3x3 workshop pad. Select an operational Wartrooper and right-click this bay to Dock Wartrooper. While the Wartrooper stands on the pad, boarding, injury repair, reconstruction and module service run five times faster. Outgoing modules can be stored in valid nearby stockpiles within 12 cells. Moving away ends the bonus. The bay does not perform work automatically.</description>
+    <thingClass>Building</thingClass><category>Building</category><selectable>true</selectable><altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability><pathCost>4</pathCost><fillPercent>0</fillPercent><size>(3,3)</size>
+    <graphicData><texPath>Things/Building/Furniture/Bed/Bed</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>300</MaxHitPoints><WorkToBuild>1000</WorkToBuild><Mass>50</Mass><Flammability>0.5</Flammability><Beauty>-2</Beauty></statBases>
+    <costList><Steel>100</Steel></costList><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Misc</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel><defName>WT_DebugRifle</defName><label>Wartrooper debug rifle</label><description>Development weapon for manually targeted sustained attack orders.</description>
+    <thingCategories><li>WeaponsRanged</li></thingCategories><weaponClasses><li>Ranged</li></weaponClasses>
+    <graphicData><texPath>Things/Item/Equipment/WeaponRanged/AssaultRifle</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>8</Mass><RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown><AccuracyTouch>1</AccuracyTouch><AccuracyShort>1</AccuracyShort><AccuracyMedium>1</AccuracyMedium><AccuracyLong>1</AccuracyLong></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Weapon</category></li></modExtensions>
+    <verbs>
+      <li><verbClass>Wartroopers.Verb_HostileWartrooperShot</verbClass><hasStandardCommand>false</hasStandardCommand><onlyManualCast>false</onlyManualCast><defaultProjectile>Bullet_AssaultRifle</defaultProjectile><warmupTime>0.5</warmupTime><range>30</range><burstShotCount>3</burstShotCount><ticksBetweenBurstShots>6</ticksBetweenBurstShots><soundCast>Shot_AssaultRifle</soundCast><muzzleFlashScale>9</muzzleFlashScale></li>
+      <li><verbClass>Wartroopers.Verb_WartrooperShot</verbClass><hasStandardCommand>true</hasStandardCommand><onlyManualCast>true</onlyManualCast><defaultProjectile>Bullet_AssaultRifle</defaultProjectile><warmupTime>0.5</warmupTime><range>30</range><burstShotCount>3</burstShotCount><ticksBetweenBurstShots>6</ticksBetweenBurstShots><soundCast>Shot_AssaultRifle</soundCast><muzzleFlashScale>9</muzzleFlashScale></li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel><defName>WT_DebugHeavyRifle</defName><label>Wartrooper debug heavy rifle</label><description>Development Wartrooper Weapon addon with a slower single long-range shot.</description>
+    <thingCategories><li>WeaponsRanged</li></thingCategories><weaponClasses><li>Ranged</li></weaponClasses>
+    <graphicData><texPath>Things/Item/Equipment/WeaponRanged/SniperRifle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2.5,2.5)</drawSize></graphicData>
+    <statBases><Mass>14</Mass><RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown><AccuracyTouch>1</AccuracyTouch><AccuracyShort>1</AccuracyShort><AccuracyMedium>1</AccuracyMedium><AccuracyLong>1</AccuracyLong></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Weapon</category></li></modExtensions>
+    <verbs>
+      <li><verbClass>Wartroopers.Verb_HostileWartrooperShot</verbClass><hasStandardCommand>false</hasStandardCommand><onlyManualCast>false</onlyManualCast><defaultProjectile>Bullet_SniperRifle</defaultProjectile><warmupTime>1.5</warmupTime><range>40</range><burstShotCount>1</burstShotCount><soundCast>Shot_SniperRifle</soundCast><muzzleFlashScale>9</muzzleFlashScale></li>
+      <li><verbClass>Wartroopers.Verb_WartrooperShot</verbClass><hasStandardCommand>true</hasStandardCommand><onlyManualCast>true</onlyManualCast><defaultProjectile>Bullet_SniperRifle</defaultProjectile><warmupTime>1.5</warmupTime><range>40</range><burstShotCount>1</burstShotCount><soundCast>Shot_SniperRifle</soundCast><muzzleFlashScale>9</muzzleFlashScale></li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugMobilityBooster</defName><label>debug mobility booster</label><description>Development Wartrooper Utility addon. Adds MoveSpeed while sufficient addon power is available.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Special/SubpersonaCoreTechprof</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>6</Mass><MarketValue>100</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Utility</category><powerDraw>2</powerDraw><moveSpeedOffset>1</moveSpeedOffset></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugReactor</defName><label>debug reactor</label><description>Development Wartrooper Power addon providing two static addon power points.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Resource/ComponentSpacer</texPath><graphicClass>Graphic_StackCount</graphicClass></graphicData>
+    <statBases><Mass>10</Mass><MarketValue>100</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Power</category><powerOutput>2</powerOutput></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugWeakPowerCell</defName><label>debug weak power cell</label><description>Development Wartrooper Power addon providing one static addon power point.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Resource/ComponentIndustrial</texPath><graphicClass>Graphic_StackCount</graphicClass></graphicData>
+    <statBases><Mass>4</Mass><MarketValue>50</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Power</category><powerOutput>1</powerOutput></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugHighOutputReactor</defName><label>debug high-output reactor</label><description>Development Wartrooper Power fixture providing five static addon power points for complete-loadout validation.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Resource/ComponentSpacer</texPath><graphicClass>Graphic_StackCount</graphicClass></graphicData>
+    <statBases><Mass>14</Mass><MarketValue>200</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Power</category><powerOutput>5</powerOutput></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugSensorHelmet</defName><label>debug sensor helmet</label><description>Development Head module whose powered sensor package improves the Wartrooper's real Sight capacity.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Special/SubpersonaCoreTechprof</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>5</Mass><MarketValue>120</MarketValue></statBases>
+    <modExtensions>
+      <li Class="Wartroopers.WartrooperAddonExtension"><category>Head</category><allowedChassisFamilies><li>debug-testwartrooper</li></allowedChassisFamilies><powerDraw>1</powerDraw><poweredHediff>WT_SensorHelmetPowered</poweredHediff><mountGroup>WT_WartrooperHeadMount</mountGroup></li>
+      <li Class="Wartroopers.WartrooperModuleVisualExtension"><visual><south>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_South</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_Sides</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_North</north></visual><visor><south>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_South_v</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_Sides_v</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Helmet_North_v</north></visor></li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugShoulderSystem</defName><label>debug shoulder system</label><description>Development Shoulder module carrying its own persistent Shoulder Burst ability state.</description>
+    <tickerType>Normal</tickerType>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Resource/ComponentSpacer</texPath><graphicClass>Graphic_StackCount</graphicClass></graphicData>
+    <statBases><Mass>9</Mass><MarketValue>180</MarketValue></statBases>
+    <modExtensions>
+      <li Class="Wartroopers.WartrooperAddonExtension"><category>Shoulder</category><allowedChassisFamilies><li>debug-testwartrooper</li></allowedChassisFamilies><powerDraw>1</powerDraw><moduleAbility>WT_DebugShoulderBurst</moduleAbility><mountGroup>WT_WartrooperShoulderMount</mountGroup></li>
+      <li Class="Wartroopers.WartrooperModuleVisualExtension"><visual><south>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_South</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_Sides</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_North</north></visual><visor><south>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_South_v</south><sides>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_Sides_v</sides><north>Wartroopers/Chassis/Debug/TestWartrooper/Shoulder_North_v</north></visor></li>
+    </modExtensions>
+    <comps><li Class="Wartroopers.CompProperties_WartrooperModuleAbility"><ability>WT_DebugShoulderBurst</ability></li></comps>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugBeamSwordOffhand</defName><label>debug beam sword offhand</label><description>Development Offhand module. Its mass reduces Manipulation while installed and its melee emitter functions only with sufficient addon power.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>7</Mass><MarketValue>150</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Offhand</category><powerDraw>1</powerDraw><installedHediff>WT_BeamSwordInstalled</installedHediff><poweredHediff>WT_BeamSwordPowered</poweredHediff><mountGroup>WT_WartrooperOffhandMount</mountGroup></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>WT_DebugShieldOffhand</defName><label>debug shield offhand</label><description>Development zero-draw Offhand shield. It slows the Wartrooper and contributes armor only to its configured body regions.</description>
+    <stackLimit>1</stackLimit><thingCategories><li>ItemsMisc</li></thingCategories><graphicData><texPath>Things/Item/Equipment/WeaponMelee/Gladius</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>10</Mass><MarketValue>130</MarketValue></statBases>
+    <modExtensions><li Class="Wartroopers.WartrooperAddonExtension"><category>Offhand</category><powerDraw>0</powerDraw><installedHediff>WT_ShieldInstalled</installedHediff><mountGroup>WT_WartrooperOffhandMount</mountGroup><armorCoverageGroup>WT_WartrooperShieldCoverage</armorCoverageGroup><armorSharp>0.35</armorSharp><armorBlunt>0.25</armorBlunt><armorHeat>0.20</armorHeat></li></modExtensions>
+  </ThingDef>
+</Defs>
+
+
+

@@ -5,10 +5,10 @@ using System.Reflection;
 using RimWorld.Planet;
 using VEF.Abilities;
 using Verse;
-using ZenithFrame;
+using Wartroopers;
 using VEFAbility = VEF.Abilities.Ability;
 
-namespace ZenithFrame.AbilityTests.VEF
+namespace Wartroopers.AbilityTests.VEF
 {
     public sealed class TestTargetAbility : VEFAbility
     {
@@ -17,13 +17,13 @@ namespace ZenithFrame.AbilityTests.VEF
             cooldown = GetCooldownForPawn();
             Pawn target = targets?.FirstOrDefault().Thing as Pawn;
             if (target != null)
-                target.health.AddHediff(DefDatabase<HediffDef>.GetNamed("ZF_TestVEFTargetEffect"));
+                target.health.AddHediff(DefDatabase<HediffDef>.GetNamed("WT_TestVEFTargetEffect"));
         }
     }
 
     public static class VEFAbilityTestApi
     {
-        private static AbilityDef TestDef => DefDatabase<AbilityDef>.GetNamed("ZF_TestVEFTarget");
+        private static AbilityDef TestDef => DefDatabase<AbilityDef>.GetNamed("WT_TestVEFTarget");
         private static AbilityDef VPEDef => DefDatabase<AbilityDef>.GetNamedSilentFail("VPE_SpeedBoost");
 
         private static CompAbilities Comp(Pawn pawn) => pawn.GetComp<CompAbilities>();
@@ -42,7 +42,7 @@ namespace ZenithFrame.AbilityTests.VEF
 
         public static void ClearTarget(Pawn target)
         {
-            Hediff marker = target.health.hediffSet.GetFirstHediffOfDef(DefDatabase<HediffDef>.GetNamed("ZF_TestVEFTargetEffect"));
+            Hediff marker = target.health.hediffSet.GetFirstHediffOfDef(DefDatabase<HediffDef>.GetNamed("WT_TestVEFTargetEffect"));
             if (marker != null) target.health.RemoveHediff(marker);
         }
 
@@ -55,29 +55,29 @@ namespace ZenithFrame.AbilityTests.VEF
         }
 
         public static bool EffectApplied(Pawn target) =>
-            target.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed("ZF_TestVEFTargetEffect"));
+            target.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed("WT_TestVEFTargetEffect"));
 
         public static int Cooldown(Pawn pawn) => Ability(pawn)?.cooldown ?? -1;
         public static string LoadId(Pawn pawn) => Ability(pawn)?.GetUniqueLoadID();
 
-        public static bool HasExactCommand(FramePawn frame, Pawn pawn)
+        public static bool HasExactCommand(WartrooperPawn wartrooper, Pawn pawn)
         {
             VEFAbility ability = Ability(pawn);
-            return frame.GetGizmos().OfType<Command_Ability>().Count(c => ReferenceEquals(c.ability, ability)) == 1;
+            return wartrooper.GetGizmos().OfType<Command_Ability>().Count(c => ReferenceEquals(c.ability, ability)) == 1;
         }
 
-        public static bool UsesFrameHost(FramePawn frame, Pawn pawn)
+        public static bool UsesWartrooperHost(WartrooperPawn wartrooper, Pawn pawn)
         {
             VEFAbility ability = Ability(pawn);
-            return ability != null && ReferenceEquals(ability.pawn, pawn) && ReferenceEquals(ability.Caster, frame) &&
-                frame.GetComp<CompAbilities>() == null;
+            return ability != null && ReferenceEquals(ability.pawn, pawn) && ReferenceEquals(ability.Caster, wartrooper) &&
+                wartrooper.GetComp<CompAbilities>() == null;
         }
 
-        public static bool FrameRunsVEFJob(FramePawn frame) => frame.CurJob != null && frame.jobs.curDriver is JobDriver_CastAbilityOnce;
-        public static string FrameJobState(FramePawn frame) =>
-            "job=" + (frame.CurJobDef?.defName ?? "null") +
-            " driver=" + (frame.jobs.curDriver?.GetType().FullName ?? "null") +
-            " target=" + (frame.CurJob?.targetA.ToString() ?? "null");
+        public static bool WartrooperRunsVEFJob(WartrooperPawn wartrooper) => wartrooper.CurJob != null && wartrooper.jobs.curDriver is JobDriver_CastAbilityOnce;
+        public static string WartrooperJobState(WartrooperPawn wartrooper) =>
+            "job=" + (wartrooper.CurJobDef?.defName ?? "null") +
+            " driver=" + (wartrooper.jobs.curDriver?.GetType().FullName ?? "null") +
+            " target=" + (wartrooper.CurJob?.targetA.ToString() ?? "null");
 
         public static bool GiveVPE(Pawn pawn)
         {
@@ -121,29 +121,29 @@ namespace ZenithFrame.AbilityTests.VEF
         public static int VPECooldown(Pawn pawn) => VPEAbility(pawn)?.cooldown ?? -1;
         public static string VPELoadId(Pawn pawn) => VPEAbility(pawn)?.GetUniqueLoadID();
 
-        public static bool HasExactVPECommand(FramePawn frame, Pawn pawn)
+        public static bool HasExactVPECommand(WartrooperPawn wartrooper, Pawn pawn)
         {
             VEFAbility ability = VPEAbility(pawn);
-            return frame.GetGizmos().OfType<Command_Ability>().Count(c =>
+            return wartrooper.GetGizmos().OfType<Command_Ability>().Count(c =>
                 ReferenceEquals(c.ability, ability) && c.GetType().FullName == "VanillaPsycastsExpanded.Command_Ability_Psycast") == 1;
         }
 
-        public static bool VPEUsesFrameHost(FramePawn frame, Pawn pawn)
+        public static bool VPEUsesWartrooperHost(WartrooperPawn wartrooper, Pawn pawn)
         {
             VEFAbility ability = VPEAbility(pawn);
-            return ability != null && ReferenceEquals(ability.pawn, pawn) && ReferenceEquals(ability.Caster, frame) &&
-                frame.GetComp<CompAbilities>() == null;
+            return ability != null && ReferenceEquals(ability.pawn, pawn) && ReferenceEquals(ability.Caster, wartrooper) &&
+                wartrooper.GetComp<CompAbilities>() == null;
         }
 
-        public static string VPEDiagnostic(FramePawn frame, Pawn pawn)
+        public static string VPEDiagnostic(WartrooperPawn wartrooper, Pawn pawn)
         {
             VEFAbility ability = VPEAbility(pawn);
             return "ability=" + (ability?.GetUniqueLoadID() ?? "null") +
                 " caster=" + (ability?.Caster?.GetUniqueLoadID() ?? "null") +
                 " pawn=" + (ability?.pawn?.GetUniqueLoadID() ?? "null") +
-                " frameComp=" + (frame.GetComp<CompAbilities>() != null) +
+                " wartrooperComp=" + (wartrooper.GetComp<CompAbilities>() != null) +
                 " psyset=" + VPESetContains(pawn) +
-                " commandCount=" + frame.GetGizmos().Count();
+                " commandCount=" + wartrooper.GetGizmos().Count();
         }
 
         private static bool EnsureVPEPsyset(Pawn pawn)
@@ -158,7 +158,7 @@ namespace ZenithFrame.AbilityTests.VEF
             {
                 Type psysetType = implant.GetType().Assembly.GetType("VanillaPsycastsExpanded.PsySet");
                 object created = Activator.CreateInstance(psysetType);
-                psysetType.GetField("Name").SetValue(created, "ZENITH test psyset");
+                psysetType.GetField("Name").SetValue(created, "WARTROOPERS test psyset");
                 sets.Add(created);
             }
             FieldInfo index = implant.GetType().GetField("psysetIndex", BindingFlags.Instance | BindingFlags.NonPublic);

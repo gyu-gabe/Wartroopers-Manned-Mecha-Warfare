@@ -28,15 +28,15 @@ if (!(Test-Path "$runtime/RimWorldWin64.exe")) {
     Copy-Item "$RimWorldDir/MonoBleedingEdge","$RimWorldDir/RimWorldWin64_Data" $runtime -Recurse
     Copy-Item "$RimWorldDir/Data/Core" "$runtime/Data" -Recurse
 }
-$testMod = Join-Path $runtime 'Mods/ZenithTests'
-$gameMod = Join-Path $runtime 'Mods/ZenithFrame'
+$testMod = Join-Path $runtime 'Mods/WartrooperTests'
+$gameMod = Join-Path $runtime 'Mods/Wartroopers'
 $runtimeRoot = [IO.Path]::GetFullPath($runtime).TrimEnd('\') + '\'
 foreach ($target in @($testMod, $gameMod)) {
     $fullTarget = [IO.Path]::GetFullPath($target)
     if (!$fullTarget.StartsWith($runtimeRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "Unsafe mod target: $fullTarget" }
     if (Test-Path -LiteralPath $fullTarget) { Remove-Item -LiteralPath $fullTarget -Recurse -Force }
 }
-Copy-Item "$repo/artifacts/ZenithFrame" "$runtime/Mods" -Recurse -Force
+Copy-Item "$repo/artifacts/Wartroopers" "$runtime/Mods" -Recurse -Force
 if ([string]::IsNullOrWhiteSpace($HarmonyDir)) {
     $steamApps = Split-Path (Split-Path $RimWorldDir -Parent) -Parent
     $HarmonyDir = Join-Path $steamApps 'workshop/content/294100/2009463077'
@@ -47,9 +47,9 @@ if (!(Test-Path "$runtime/Mods/Harmony/About/About.xml")) {
 }
 New-Item -ItemType Directory -Force "$testMod/Assemblies" | Out-Null
 Copy-Item "$repo/Tests/Runtime/About","$repo/Tests/Runtime/Defs" $testMod -Recurse -Force
-Copy-Item "$repo/Tests/Runtime/bin/Release/net472/ZenithFrame.RuntimeTests.dll" "$testMod/Assemblies" -Force
+Copy-Item "$repo/Tests/Runtime/bin/Release/net472/Wartroopers.RuntimeTests.dll" "$testMod/Assemblies" -Force
 if ($WithVEF) {
-    Copy-Item "$repo/Tests/Runtime.VEF/bin/Release/net472/ZenithFrame.RuntimeTests.VEF.dll" "$testMod/Assemblies" -Force
+    Copy-Item "$repo/Tests/Runtime.VEF/bin/Release/net472/Wartroopers.RuntimeTests.VEF.dll" "$testMod/Assemblies" -Force
     Copy-Item "$repo/Tests/Runtime.VEF/Defs/*" "$testMod/Defs" -Force
     if (!(Test-Path "$runtime/Mods/VEF/About/About.xml")) { Copy-Item $vefDir "$runtime/Mods/VEF" -Recurse -Force }
 }
@@ -68,7 +68,7 @@ if ($CanaryDir) {
     if (!(Test-Path -LiteralPath "$runtime/Mods/ArchitectureCanary/About/About.xml")) { Copy-Item $CanaryDir "$runtime/Mods/ArchitectureCanary" -Recurse -Force }
     $active += [string]$canaryAbout.ModMetaData.packageId
 }
-$active += @('gyugaze.zenithframe.rimward','gyugaze.zenithframe.tests')
+$active += @('gyugaze.wartroopers','gyugaze.wartroopers.tests')
 
 $profile = Join-Path $repo "artifacts/$RunName"
 if (Test-Path -LiteralPath $profile) { throw "Profile exists: $profile" }

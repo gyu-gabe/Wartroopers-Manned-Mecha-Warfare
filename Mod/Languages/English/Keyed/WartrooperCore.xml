@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WT_PaintTitle>Wartrooper paint</WT_PaintTitle>
+  <WT_Done>Done</WT_Done>
+  <WT_HexHint>Use RRGGBB or #RRGGBB</WT_HexHint>
+  <WT_Copy>Copy</WT_Copy>
+  <WT_Paste>Paste</WT_Paste>
+  <WT_Default>Default</WT_Default>
+  <WT_Favorites>Favorites</WT_Favorites>
+  <WT_SaveColor>Save color</WT_SaveColor>
+  <WT_Category_Head>Head</WT_Category_Head>
+  <WT_Category_Weapon>Primary</WT_Category_Weapon>
+  <WT_Category_Utility>Utility</WT_Category_Utility>
+  <WT_Category_Shoulder>Shoulder</WT_Category_Shoulder>
+  <WT_Category_Offhand>Offhand</WT_Category_Offhand>
+  <WT_Category_Power>Power</WT_Category_Power>
+  <WT_Rename>Rename</WT_Rename>
+  <WT_PreviewTip>Current assembled Wartrooper and livery</WT_PreviewTip>
+  <WT_ResetPaint>Reset paint</WT_ResetPaint>
+  <WT_Servicing>Servicing</WT_Servicing>
+  <WT_Blocked>Blocked</WT_Blocked>
+  <WT_RemoveQueued>Remove queued</WT_RemoveQueued>
+  <WT_Queued>Queued</WT_Queued>
+  <WT_Replacing>Replacing</WT_Replacing>
+  <WT_MountLost>Mount lost</WT_MountLost>
+  <WT_UnpoweredLabel>Unpowered</WT_UnpoweredLabel>
+  <WT_NoneLower>none</WT_NoneLower>
+  <WT_Empty>empty</WT_Empty>
+  <WT_CancelActiveService>Cancel active service</WT_CancelActiveService>
+  <WT_CancelQueuedChange>Cancel queued change</WT_CancelQueuedChange>
+  <WT_RemoveInstalled>Remove installed</WT_RemoveInstalled>
+  <WT_NoStoredModules>No compatible modules in valid storage</WT_NoStoredModules>
+  <WT_Docked>Docked</WT_Docked>
+  <WT_BeingServiced>Being serviced</WT_BeingServiced>
+  <WT_RecoverableShort>Recoverable</WT_RecoverableShort>
+  <WT_NoPilot>No pilot</WT_NoPilot>
+  <WT_NoFaction>No faction</WT_NoFaction>
+  <WT_Dead>Dead</WT_Dead>
+  <WT_Downed>Downed</WT_Downed>
+  <WT_Embarked>Embarked</WT_Embarked>
+  <WT_Information>Information</WT_Information>
+  <WT_NoCriticalIssues>No critical issues</WT_NoCriticalIssues>
+  <WT_GearInventory>Gear / Inventory</WT_GearInventory>
+  <WT_None>None</WT_None>
+  <WT_BoardNoPath>Board Wartrooper: Cannot reach</WT_BoardNoPath>
+  <WT_BoardWartrooper>Board Wartrooper</WT_BoardWartrooper>
+  <WT_Disembark>Disembark</WT_Disembark>
+  <WT_NoSafeExit>No safe exit available.</WT_NoSafeExit>
+  <WT_PilotSelfTend>Pilot self-tend</WT_PilotSelfTend>
+  <WT_DockNoPath>Dock Wartrooper: Cannot reach</WT_DockNoPath>
+  <WT_DockWartrooper>Dock Wartrooper</WT_DockWartrooper>
+  <WT_NoPilotInactive>No pilot - Wartrooper inactive</WT_NoPilotInactive>
+  <WT_ActionUnavailable>Wartrooper actions require a valid pilot and an unlocked, unstunned chassis.</WT_ActionUnavailable>
+  <WT_ChassisUnavailable>Wartrooper is not a living chassis.</WT_ChassisUnavailable>
+  <WT_NoEquipmentTracker>Wartrooper has no equipment tracker.</WT_NoEquipmentTracker>
+  <WT_RemoveNeedsMap>Wartrooper must be spawned to remove a physical addon.</WT_RemoveNeedsMap>
+  <WT_NotPlayerChassis>Wartrooper is not an available player chassis.</WT_NotPlayerChassis>
+  <WT_ServiceDrafted>Drafted Wartroopers cannot be serviced.</WT_ServiceDrafted>
+  <WT_ServiceMoving>Moving Wartroopers cannot be serviced.</WT_ServiceMoving>
+  <WT_ServiceBusy>Busy Wartroopers cannot be serviced.</WT_ServiceBusy>
+  <WT_ServiceNeedsIdle>Wartrooper must be idle before service begins.</WT_ServiceNeedsIdle>
+  <WT_ServiceAlreadyActive>Wartrooper is already being serviced.</WT_ServiceAlreadyActive>
+  <WT_InvalidModule>invalid module</WT_InvalidModule>
+  <WT_NotDocked>Not docked</WT_NotDocked>
+  <WT_DisabledRecoverable>Status: Disabled chassis (recoverable)</WT_DisabledRecoverable>
+  <WT_HackWartrooper>Hack Wartrooper</WT_HackWartrooper>
+  <WT_IntrinsicAbilityUnavailable>Wartrooper Overdrive requires a valid operating pilot.</WT_IntrinsicAbilityUnavailable>
+  <WT_ModuleAbilityUnavailable>Module ability requires its powered physical module and a valid operating pilot.</WT_ModuleAbilityUnavailable>
+  <WT_WartrooperWeaponRequiresChassis>Wartrooper weapons require a Wartrooper chassis.</WT_WartrooperWeaponRequiresChassis>
+  <WT_RecoveryComplete>Disabled Wartrooper restored to an unpiloted, inactive state.</WT_RecoveryComplete>
+  <WT_RecoveryUnavailable>Wartrooper cannot be recovered in its current state.</WT_RecoveryUnavailable>
+  <WT_AbilityUnsupportedEmbarked>This ability requires an owner-based spatial lifecycle unsupported while embarked.</WT_AbilityUnsupportedEmbarked>
+  <WT_VEFWarmupUnsupported>This framework ability's warmup requires the logical owner as its actor. Disembark to use it.</WT_VEFWarmupUnsupported>
+  <WT_ModuleCategoryUnavailable>Chassis cannot accept the {0} module category.</WT_ModuleCategoryUnavailable>
+  <WT_ModuleFamilyMismatch>Module visual family does not match this chassis.</WT_ModuleFamilyMismatch>
+  <WT_ModuleMountUnavailable>This chassis body has no matching module mount.</WT_ModuleMountUnavailable>
+  <WT_InvalidWartrooperWeapon>Wartroopers can equip only compatible marked Wartrooper weapons.</WT_InvalidWartrooperWeapon>
+  <WT_Paint_Primary>Primary</WT_Paint_Primary>
+  <WT_Paint_Secondary>Secondary</WT_Paint_Secondary>
+  <WT_Paint_Visor>Visor</WT_Paint_Visor>
+  <WT_Preset_Neutral>Neutral</WT_Preset_Neutral>
+  <WT_Preset_Military>Military</WT_Preset_Military>
+  <WT_Preset_Industrial>Industrial</WT_Preset_Industrial>
+  <WT_Preset_Ace>Ace</WT_Preset_Ace>
+  <WT_Preset_Sensor>Sensor</WT_Preset_Sensor>
+  <WT_InstallItem>Install {0}</WT_InstallItem>
+  <WT_RemoveCategory>Remove {0}</WT_RemoveCategory>
+  <WT_HaulItem>Haul {0}</WT_HaulItem>
+  <WT_PilotInspect>Pilot: {0}</WT_PilotInspect>
+  <WT_SlotNoCapacity>Chassis has no {0} capacity.</WT_SlotNoCapacity>
+  <WT_SlotOccupied>{0} slot is occupied.</WT_SlotOccupied>
+  <WT_InvalidSlotItem>{0} item is invalid.</WT_InvalidSlotItem>
+  <WT_WrongAddonCategory>Item is not a Wartrooper {0} addon.</WT_WrongAddonCategory>
+  <WT_ItemAlreadyOwned>{0} is already owned by another container.</WT_ItemAlreadyOwned>
+  <WT_ItemWrongMap>{0} is not on the Wartrooper's map.</WT_ItemWrongMap>
+  <WT_SlotEmpty>{0} slot is empty.</WT_SlotEmpty>
+  <WT_InspectSlot>{0}: {1}</WT_InspectSlot>
+  <WT_InspectPower>Addon power: {0} required / {1} available</WT_InspectPower>
+  <WT_ModuleMountDamaged>{0} [Mount damaged]</WT_ModuleMountDamaged>
+  <WT_ModulePowered>{0} [Powered]</WT_ModulePowered>
+  <WT_ModuleUnpowered>{0} [Unpowered]</WT_ModuleUnpowered>
+  <WT_ModulePassive>{0} [Passive]</WT_ModulePassive>
+  <WT_PendingInstall>Install {0}</WT_PendingInstall>
+  <WT_InspectDocking>Docking: {0}</WT_InspectDocking>
+  <WT_InspectPendingService>Pending service: {0}</WT_InspectPendingService>
+  <WT_InspectServiceWorker>Being serviced by {0}</WT_InspectServiceWorker>
+  <WT_InstalledTip>Installed: {0}</WT_InstalledTip>
+  <WT_ExpectedInstalledTip>Expected installed: {0}</WT_ExpectedInstalledTip>
+  <WT_OrderKind_Install>Install</WT_OrderKind_Install>
+  <WT_OrderKind_Remove>Remove</WT_OrderKind_Remove>
+  <WT_StateLabel>State  {0}</WT_StateLabel>
+  <WT_PowerSummary>Addon power  {0} / {1}</WT_PowerSummary>
+  <WT_HackProgress>Hack progress: {0}</WT_HackProgress>
+  <WT_HackableProgress>Hackable {0}</WT_HackableProgress>
+  <WT_PaintColorTip>{0} paint color ({1})</WT_PaintColorTip>
+  <WT_ReadOnly>read only</WT_ReadOnly>
+  <WT_ClickToEdit>click to edit</WT_ClickToEdit>
+  <WT_MoreIssues>+{0} more</WT_MoreIssues>
+  <WT_ModuleArmorExplanation>Wartrooper module armor ({0}): {1}</WT_ModuleArmorExplanation>
+  <WT_PilotSkillExplanation>Pilot {0} ({1}): {2}</WT_PilotSkillExplanation>
+</LanguageData>

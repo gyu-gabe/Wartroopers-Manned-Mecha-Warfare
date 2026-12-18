@@ -15,14 +15,14 @@ if ($PackageMode -eq 'WithVEF' -and !(Test-Path -LiteralPath "$VEFDir/1.6/Assemb
 }
 $gameVersion = (Get-Content (Join-Path $RimWorldDir 'Version.txt') -Raw).Trim()
 if ($gameVersion -notmatch '^1\.6\.') { throw "Expected RimWorld 1.6, found $gameVersion" }
-$project = Join-Path $repo 'Source/ZenithFrame/ZenithFrame.csproj'
+$project = Join-Path $repo 'Source/Wartroopers/Wartroopers.csproj'
 if ($Clean) {
     dotnet clean $project -c Release "-p:RimWorldDir=$RimWorldDir" --nologo
     if ($LASTEXITCODE) { throw 'Clean failed' }
 }
 dotnet build $project -c Release "-p:RimWorldDir=$RimWorldDir" --nologo
 if ($LASTEXITCODE) { throw 'Build failed' }
-$vefProject = Join-Path $repo 'Source/ZenithFrame.VEF/ZenithFrame.VEF.csproj'
+$vefProject = Join-Path $repo 'Source/Wartroopers.VEF/Wartroopers.VEF.csproj'
 if ($PackageMode -eq 'WithVEF') {
     if ($Clean) {
         dotnet clean $vefProject -c Release "-p:RimWorldDir=$RimWorldDir" "-p:VEFDir=$VEFDir" --nologo
@@ -31,17 +31,17 @@ if ($PackageMode -eq 'WithVEF') {
     dotnet build $vefProject -c Release "-p:RimWorldDir=$RimWorldDir" "-p:VEFDir=$VEFDir" --nologo
     if ($LASTEXITCODE) { throw 'VEF compatibility build failed' }
 }
-$release = Join-Path $repo 'artifacts/ZenithFrame'
+$release = Join-Path $repo 'artifacts/Wartroopers'
 $repoRoot = [IO.Path]::GetFullPath($repo).TrimEnd('\') + '\'
 $releaseFull = [IO.Path]::GetFullPath($release)
 if (!$releaseFull.StartsWith($repoRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "Unsafe release target: $releaseFull" }
 if (Test-Path -LiteralPath $releaseFull) { Remove-Item -LiteralPath $releaseFull -Recurse -Force }
 New-Item -ItemType Directory -Force "$release/Assemblies" | Out-Null
 Copy-Item "$repo/Mod/*" $release -Recurse -Force
-Copy-Item "$repo/Source/ZenithFrame/bin/Release/net472/ZenithFrame.dll" "$release/Assemblies/"
+Copy-Item "$repo/Source/Wartroopers/bin/Release/net472/Wartroopers.dll" "$release/Assemblies/"
 if ($PackageMode -eq 'WithVEF') {
     New-Item -ItemType Directory -Force "$release/Compatibility/VEF/Assemblies" | Out-Null
-    Copy-Item "$repo/Source/ZenithFrame.VEF/bin/Release/net472/ZenithFrame.VEF.dll" "$release/Compatibility/VEF/Assemblies/"
+    Copy-Item "$repo/Source/Wartroopers.VEF/bin/Release/net472/Wartroopers.VEF.dll" "$release/Compatibility/VEF/Assemblies/"
 }
 else {
     [xml]$folders = Get-Content -LiteralPath "$release/loadFolders.xml" -Raw
@@ -50,6 +50,6 @@ else {
     $folders.Save((Join-Path $release 'loadFolders.xml'))
 }
 Set-Content -LiteralPath "$release/PackageMode.txt" -Value $PackageMode
-$adapter = Test-Path -LiteralPath "$release/Compatibility/VEF/Assemblies/ZenithFrame.VEF.dll"
+$adapter = Test-Path -LiteralPath "$release/Compatibility/VEF/Assemblies/Wartroopers.VEF.dll"
 if ($adapter -ne ($PackageMode -eq 'WithVEF')) { throw 'Release adapter does not match explicit package mode.' }
 Write-Host "Built $PackageMode against $gameVersion -> $release"

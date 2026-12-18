@@ -28,14 +28,14 @@ if (!(Test-Path "$runtime/RimWorldWin64.exe")) {
     Copy-Item "$RimWorldDir/Data/Core" "$runtime/Data" -Recurse
 }
 
-foreach ($name in @('ZenithFrame','ZenithAbilityTests','VEF','VPE')) {
+foreach ($name in @('Wartroopers','WartrooperAbilityTests','VEF','VPE')) {
     if (Test-Path "$runtime/Mods/$name") { Remove-Item -LiteralPath "$runtime/Mods/$name" -Recurse -Force }
 }
-Copy-Item "$repo/artifacts/ZenithFrame" "$runtime/Mods/ZenithFrame" -Recurse -Force
-New-Item -ItemType Directory -Force "$runtime/Mods/ZenithAbilityTests/Assemblies" | Out-Null
-Copy-Item "$repo/Tests/Abilities/About","$repo/Tests/Abilities/Defs" "$runtime/Mods/ZenithAbilityTests" -Recurse -Force
-Copy-Item "$repo/Tests/Abilities/bin/Release/net472/ZenithFrame.AbilityTests.dll" "$runtime/Mods/ZenithAbilityTests/Assemblies" -Force
-Copy-Item "$repo/Tests/Abilities/loadFolders.xml" "$runtime/Mods/ZenithAbilityTests" -Force
+Copy-Item "$repo/artifacts/Wartroopers" "$runtime/Mods/Wartroopers" -Recurse -Force
+New-Item -ItemType Directory -Force "$runtime/Mods/WartrooperAbilityTests/Assemblies" | Out-Null
+Copy-Item "$repo/Tests/Abilities/About","$repo/Tests/Abilities/Defs" "$runtime/Mods/WartrooperAbilityTests" -Recurse -Force
+Copy-Item "$repo/Tests/Abilities/bin/Release/net472/Wartroopers.AbilityTests.dll" "$runtime/Mods/WartrooperAbilityTests/Assemblies" -Force
+Copy-Item "$repo/Tests/Abilities/loadFolders.xml" "$runtime/Mods/WartrooperAbilityTests" -Force
 
 if ([string]::IsNullOrWhiteSpace($HarmonyDir)) {
     $steamApps = Split-Path (Split-Path $RimWorldDir -Parent) -Parent
@@ -48,9 +48,9 @@ $thirdPartyMods = ''
 if (![string]::IsNullOrWhiteSpace($VEFDir)) {
     if (!(Test-Path "$VEFDir/About/About.xml")) { throw "VEF missing: $VEFDir" }
     Copy-Item $VEFDir "$runtime/Mods/VEF" -Recurse -Force
-    New-Item -ItemType Directory -Force "$runtime/Mods/ZenithAbilityTests/Compatibility/VEF/Assemblies" | Out-Null
-    Copy-Item "$repo/Tests/Abilities/Compatibility/VEF/Defs" "$runtime/Mods/ZenithAbilityTests/Compatibility/VEF" -Recurse -Force
-    Copy-Item "$repo/Tests/Abilities.VEF/bin/Release/net472/ZenithFrame.AbilityTests.VEF.dll" "$runtime/Mods/ZenithAbilityTests/Compatibility/VEF/Assemblies" -Force
+    New-Item -ItemType Directory -Force "$runtime/Mods/WartrooperAbilityTests/Compatibility/VEF/Assemblies" | Out-Null
+    Copy-Item "$repo/Tests/Abilities/Compatibility/VEF/Defs" "$runtime/Mods/WartrooperAbilityTests/Compatibility/VEF" -Recurse -Force
+    Copy-Item "$repo/Tests/Abilities.VEF/bin/Release/net472/Wartroopers.AbilityTests.VEF.dll" "$runtime/Mods/WartrooperAbilityTests/Compatibility/VEF/Assemblies" -Force
     $thirdPartyMods += '<li>oskarpotocki.vanillafactionsexpanded.core</li>'
 }
 if (![string]::IsNullOrWhiteSpace($VPEDir)) {
@@ -86,12 +86,12 @@ foreach ($expansion in Get-ChildItem "$runtime/Data" -Directory | Where-Object N
 $profile = Join-Path $repo "artifacts/$RunName"
 if (Test-Path $profile) { throw "Use a new RunName: $profile" }
 New-Item -ItemType Directory -Force "$profile/Config","$profile/Saves" | Out-Null
-$active = '<li>brrainz.harmony</li><li>ludeon.rimworld</li>' + $expansionMods + $thirdPartyMods + '<li>gyugaze.zenithframe.rimward</li><li>gyugaze.zenithframe.abilitytests</li>'
+$active = '<li>brrainz.harmony</li><li>ludeon.rimworld</li>' + $expansionMods + $thirdPartyMods + '<li>gyugaze.wartroopers</li><li>gyugaze.wartroopers.abilitytests</li>'
 ('<ModsConfigData><version>1.6.4871</version><activeMods>' + $active + '</activeMods><knownExpansions>' + $knownExpansionMods + '</knownExpansions></ModsConfigData>') | Set-Content "$profile/Config/ModsConfig.xml"
 '<PrefsData><devMode>True</devMode><logVerbose>False</logVerbose><pauseOnLoad>False</pauseOnLoad><runInBackground>True</runInBackground><screenWidth>1024</screenWidth><screenHeight>768</screenHeight><fullscreen>False</fullscreen><volumeGame>0</volumeGame><volumeMusic>0</volumeMusic></PrefsData>' | Set-Content "$profile/Config/Prefs.xml"
 
 foreach ($phase in 0..3) {
-    if ($phase -gt 0) { Copy-Item "$profile/Saves/ZenithAbilities.rws" "$profile/Saves/Autostart.rws" -Force }
+    if ($phase -gt 0) { Copy-Item "$profile/Saves/WartrooperAbilities.rws" "$profile/Saves/Autostart.rws" -Force }
     $arguments = @(('-savedatafolder="' + $profile + '"'), '-logFile', ('"' + "$profile/Player-$phase.log" + '"'))
     if ($phase -eq 0) { $arguments += '-quicktest' }
     $process = Start-Process -FilePath "$runtime/RimWorldWin64.exe" -ArgumentList $arguments -WorkingDirectory $runtime -WindowStyle Minimized -PassThru

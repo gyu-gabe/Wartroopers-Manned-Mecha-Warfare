@@ -1,42 +1,57 @@
-# ZENITH FRAME: RIMWARD — Mecha Warfare
+# WARTROOPERS: Manned Mecha Warfare
 
 ## Project / Repository Identity
 
-**Official project name:** `ZENITH FRAME: RIMWARD - Mecha Warfare`
+**Official title:** `WARTROOPERS: Manned Mecha Warfare`
 
-**GitHub repository:** https://github.com/GYU-GAZE/Zenith-Frame---Rimward
+**Canonical repository:** [https://github.com/gyu-gabe/Wartroopers-Manned-Mecha-Warfare](https://github.com/gyu-gabe/Wartroopers-Manned-Mecha-Warfare)
 
-**Repository:** `GYU-GAZE/Zenith-Frame---Rimward`
+**Machine terminology:** Wartrooper (singular), Wartroopers (plural), WT (abbreviation).
 
-The GitHub repository is the canonical development repository for this mod. Use it for all implementation work, branches, commits, documentation and future pull requests.
+Wartroopers are an original category of humanoid, manned combat machines within the
+RimWorld setting. Their distinct chassis, pilot and physical equipment define
+their combat roles. This name is a mod-authored extension of RimWorld's military
+technology; it is not a claim that this category exists in the game's canon.
+The mod has no separate original-universe lore or inherited fictional chassis,
+technology grades, factions, manufacturers or story. Design its content to feel
+native to RimWorld without requiring or advertising another content mod.
 
-The repository is currently at the beginning of development. Treat `main` as the stable baseline and perform implementation on dedicated feature branches.
+The development baseline already implements the debug Wartrooper lifecycle,
+native controls, hostile combat and recovery, pilot and machine abilities,
+modular equipment, workshop service, anatomy, visual layers, livery and inspect UI.
+The next phase is conceptual design, first production content and regression QA.
+Use dedicated branches from main for development.
 
-The public-facing identity should be **ZENITH FRAME: RIMWARD - Mecha Warfare**. `Zenith Frame: Rimward` is the actual project/franchise title, while `Mecha Warfare` is the descriptive subtitle that communicates the mod's subject immediately. Do not call the project a framework in user-facing naming.
+The new identity includes the package ID `gyugaze.wartroopers`, the
+`Wartroopers` C# namespace and assembly, `WT_` DefNames and translation keys;
+old prototype saves are not migrated. Art, systems and historical Git evidence
+are preserved. Target version remains RimWorld 1.6 pending a separate migration.
 
-This is also **not intended to be marketed as a total RimWorld overhaul**. The mod adds a major new layer to warfare: humanoid mechs become common military assets used by factions across the planet, but ordinary RimWorld play remains valid. The player is not required to use mechs. Conventional infantry, dedicated anti-mecha squads, EMP weapons, anti-armor weapons, sabotage, hacking and other counterplay should remain viable approaches.
+The mod is not a general vehicle framework or total overhaul. Wartroopers
+reshape warfare without requiring the player to use them, and conventional
+infantry and purpose-built anti-mecha tactics remain viable.
 
 ---
 
-## 0.5. Terminology: Mecha / Frames Are Not Biotech Mechs
+## 0.5. Terminology: Mecha / Wartroopers Are Not Biotech Mechs
 
 This distinction is architectural, not cosmetic.
 
-A Zenith Frame is a custom humanoid pilotable **mecha / Frame** implemented by this mod. It is not a RimWorld Biotech controllable mech.
+A Wartrooper is a custom humanoid pilotable **mecha / Wartrooper** implemented by this mod. It is not a RimWorld Biotech controllable mech.
 
-Normal Frame operation must not depend on Mechanitors, Overseers, command range, bandwidth, mech control groups or other Biotech controllable-mech semantics.
+Normal Wartrooper operation must not depend on Mechanitors, Overseers, command range, bandwidth, mech control groups or other Biotech controllable-mech semantics.
 
-If vanilla routes a Frame through those systems, treat that as a classification/integration bug. Fix the Frame classification or bridge it into ordinary Pawn control rather than accepting the behavior or recreating Pawn controls as custom buttons.
+If vanilla routes a Wartrooper through those systems, treat that as a classification/integration bug. Fix the Wartrooper classification or bridge it into ordinary Pawn control rather than accepting the behavior or recreating Pawn controls as custom buttons.
 
 The intended model is:
 
 ```text
-Frame = custom Pawn-based humanoid mecha
+Wartrooper = custom Pawn-based humanoid mecha
 Pilot = Pawn stored inside it
 Control = ordinary Pawn control semantics wherever practical
 ```
 
-Biotech may coexist with this mod, but it is not the architectural basis of Zenith Frames.
+Biotech may coexist with this mod, but it is not the architectural basis of Wartroopers.
 
 ---
 
@@ -77,7 +92,7 @@ The mod should eventually make battles feel closer to a tactical mecha setting t
 
 Balance, progression, research, faction composition and large content variety are **future concerns**.
 
-The first priority is proving the technical foundation.
+The technical foundation is implemented as a development proof; the next priority is validating it and defining production content.
 
 ---
 
@@ -86,8 +101,8 @@ The first priority is proving the technical foundation.
 The fundamental model should be:
 
 ```text
-FRAME / MECHA = PAWN
-PILOT = PAWN STORED INSIDE THE FRAME
+WARTROOPER / MECHA = PAWN
+PILOT = PAWN STORED INSIDE THE WARTROOPER
 ```
 
 The mech should be a real RimWorld `Pawn`, not apparel worn by another pawn.
@@ -101,7 +116,7 @@ Pawn Mech
     |
     +-- Chassis identity / base stats
     |
-    +-- CompPilotableMech
+    +-- CompPilotableWartrooper
     |       |
     |       +-- Pilot Pawn
     |
@@ -116,21 +131,21 @@ The exact implementation may differ if RimWorld APIs make another representation
 
 ### Pawn-first control rule
 
-`Frame = Pawn` also applies to input.
+`Wartrooper = Pawn` also applies to input.
 
-A piloted Frame should feel like controlling a normal drafted pawn:
+A piloted Wartrooper should feel like controlling a normal drafted pawn:
 
 ```text
-select pilot -> right-click Frame -> Board Frame
+select pilot -> right-click Wartrooper -> Board Wartrooper
 
-select piloted Frame -> R / normal draft command
+select piloted Wartrooper -> R / normal draft command
 right-click ground -> move
 right-click hostile target -> attack
 ```
 
-Multiple selected Frames should accept ordinary group movement and attack orders.
+Multiple selected Wartroopers should accept ordinary group movement and attack orders.
 
-Frame-specific gizmos remain for chassis abilities. Disembark uses self right-click; six physical addon slots are controlled in the visual Frame tab. Do not recreate basic Pawn controls as custom `Draft Frame`, `Move` or `Fire` buttons.
+Wartrooper-specific gizmos remain for chassis abilities. Disembark uses self right-click; six physical addon slots are controlled in the visual Wartrooper tab. Do not recreate basic Pawn controls as custom `Draft Wartrooper`, `Move` or `Fire` buttons.
 
 ---
 
@@ -155,13 +170,13 @@ The design should support multiple humanoid chassis with different battlefield i
 
 Examples of future specialization:
 
-- general-purpose frame
-- scout / high-mobility frame
-- heavy assault frame
-- melee-focused frame
-- artillery/support frame
-- electronic warfare frame
-- high-end prototype frame
+- general-purpose wartrooper
+- scout / high-mobility wartrooper
+- heavy assault wartrooper
+- melee-focused wartrooper
+- artillery/support wartrooper
+- electronic warfare wartrooper
+- high-end prototype wartrooper
 
 Do **not** generalize the system for tanks, helicopters, cars, animals, ships, etc.
 
@@ -201,13 +216,13 @@ The purpose is to allow meaningful specialization without turning mech configura
 
 ### Current physical loadout foundation
 
-The debug Frame has one physical slot in each of six categories: `Head`, `Shoulder`, `Weapon`, `Offhand`, `Utility`, and `Power`. The compact visual tab displays the exact installed Things and derived power state, and queues physical installation, replacement, or removal through Construction jobs. One ordered intent per category persists across save/load; no UI action directly transfers a Thing.
+The debug Wartrooper has one physical slot in each of six categories: `Head`, `Shoulder`, `Weapon`, `Offhand`, `Utility`, and `Power`. The compact visual tab displays the exact installed Things and derived power state, and queues physical installation, replacement, or removal through Construction jobs. One ordered intent per category persists across save/load; no UI action directly transfers a Thing.
 
-Installed weapons are physical RimWorld Things. The Frame's normal equipment tracker is their sole authoritative owner, while `CompFrameLoadout` owns capacity, explicit category eligibility and safe mutation. A compatible item must opt in through `FrameAddonExtension` as `Weapon`; being an ordinary equippable RimWorld weapon is insufficient.
+Installed weapons are physical RimWorld Things. The Wartrooper's normal equipment tracker is their sole authoritative owner, while `CompWartrooperLoadout` owns capacity, explicit category eligibility and safe mutation. A compatible item must opt in through `WartrooperAddonExtension` as `Weapon`; being an ordinary equippable RimWorld weapon is insufficient.
 
 The default weapon is definition-driven and initialized once. Removing, losing or destroying it never causes a replacement to appear on respawn, recovery or reload. Installation, removal, downing, recovery, hacking, world transfer and destruction preserve the exact object identity. Recovery reclaims only the remembered weapon that vanilla actually dropped near the chassis; it never searches by definition or steals an identical neighbor.
 
-Utility and Power use separate physical ThingOwners inside the Frame loadout. Power provides a static capacity budget and Utility consumes it. Insufficient power is a valid installed configuration whose Utility effect remains inactive. Power never replaces the pilot and currently powers neither the chassis core nor abilities.
+Utility and Power use separate physical ThingOwners inside the Wartrooper loadout. Power provides a static capacity budget and Utility consumes it. Insufficient power is a valid installed configuration whose Utility effect remains inactive. Power never replaces the pilot and currently powers neither the chassis core nor abilities.
 
 The first Utility is a +1 MoveSpeed Mobility Booster drawing two points. The Reactor provides two points and the weak cell one. These are deterministic development values without batteries, fuel, heat, recharge or temporal drain. Player-facing service is implemented; production content and broader balance remain later work.
 
@@ -222,9 +237,9 @@ This is an important departure from Coventech.
 Default expected interaction should follow ordinary drafted-Pawn combat:
 
 ```text
-select drafted Frame
+select drafted Wartrooper
 right-click hostile target / issue normal attack order
-Frame attacks that target until the ordered job ends or is cancelled
+Wartrooper attacks that target until the ordered job ends or is cancelled
 ```
 
 "Manually controlled" means the player chooses the target. It does not mean issuing a new fire command for every burst.
@@ -245,7 +260,7 @@ The mech's weapons should feel like manually controlled pawn weapons.
 
 ### Fire At Will
 
-A drafted player Frame uses RimWorld's ordinary **Fire At Will** toggle. With a valid pilot and Fire At Will enabled it may acquire nearby hostile targets through vanilla drafted-pawn combat behavior. Turning it off suppresses automatic ranged acquisition while preserving explicit right-click and **B** attack orders. An empty Frame remains completely inert in either state.
+A drafted player Wartrooper uses RimWorld's ordinary **Fire At Will** toggle. With a valid pilot and Fire At Will enabled it may acquire nearby hostile targets through vanilla drafted-pawn combat behavior. Turning it off suppresses automatic ranged acquisition while preserving explicit right-click and **B** attack orders. An empty Wartrooper remains completely inert in either state.
 
 Future autonomous fire-control equipment may add behavior beyond this ordinary drafted-pawn toggle, such as independent weapon systems or operation without direct pilot control. It is not required for vanilla Fire At Will semantics.
 
@@ -329,15 +344,15 @@ This creates a meaningful distinction between:
 
 ### Current recovery and hacking foundation
 
-The first player-owned disabled-chassis vertical slice is implemented with Pawn health as the source of truth. A recoverable disabled chassis is the same spawned `FramePawn` while downed, alive, not destroyed and empty after pilot ejection. Do not add a parallel saved disabled Boolean.
+The first player-owned disabled-chassis vertical slice is implemented with Pawn health as the source of truth. A recoverable disabled chassis is the same spawned `WartrooperPawn` while downed, alive, not destroyed and empty after pilot ejection. Do not add a parallel saved disabled Boolean.
 
-The current recovery operation is a Dev Mode-only technical proof: it repairs only until normal Pawn health evaluation clears downing, preserves the same Frame identity, leaves it empty/inactive and requires normal reboarding. It is not a final repair economy.
+The current recovery operation is a Dev Mode-only technical proof: it repairs only until normal Pawn health evaluation clears downing, preserves the same Wartrooper identity, leaves it empty/inactive and requires normal reboarding. It is not a final repair economy.
 
-Ownership conversion begins with an explicit **Hack Frame** job. A free player colonist must reserve and reach a living, empty Frame that is either hostile or factionless, advance persistent Intellectual-scaled progress and remain eligible throughout. The chassis may be mechanically disabled or healthy-but-abandoned. Player-owned and neutral/friendly faction-owned Frames are never acquisition targets. Completion changes the faction of that exact `FramePawn` through the normal faction API. The chassis remains disabled and must still pass through recovery and boarding. Hacking defence, costs and presentation remain provisional; persistent progress, Intellectual scaling, identity preservation, acquisition eligibility and the post-hack state are durable.
+Ownership conversion begins with an explicit **Hack Wartrooper** job. A free player colonist must reserve and reach a living, empty Wartrooper that is either hostile or factionless, advance persistent Intellectual-scaled progress and remain eligible throughout. The chassis may be mechanically disabled or healthy-but-abandoned. Player-owned and neutral/friendly faction-owned Wartroopers are never acquisition targets. Completion changes the faction of that exact `WartrooperPawn` through the normal faction API. The chassis remains disabled and must still pass through recovery and boarding. Hacking defence, costs and presentation remain provisional; persistent progress, Intellectual scaling, identity preservation, acquisition eligibility and the post-hack state are durable.
 
-The hostile-pilot and first enemy-raid vertical slices are implemented. Machine operation is faction-agnostic but requires a real same-faction functional pilot in the cockpit; player order eligibility and hostile AI eligibility are separate gates. One development action creates an isolated hostile Frame fixture. A second development-only incident creates a deterministic mixed raid containing ordinary infantry and one piloted Frame through vanilla edge arrival, immediate-attack strategy and assault Lord machinery. The contained pilot is never a parallel spawned raider.
+The hostile-pilot and first enemy-raid vertical slices are implemented. Machine operation is faction-agnostic but requires a real same-faction functional pilot in the cockpit; player order eligibility and hostile AI eligibility are separate gates. One development action creates an isolated hostile Wartrooper fixture. A second development-only incident creates a deterministic mixed raid containing ordinary infantry and one piloted Wartrooper through vanilla edge arrival, immediate-attack strategy and assault Lord machinery. The contained pilot is never a parallel spawned raider.
 
-The active raid and retreat states survive fresh-process save/load. Downing removes the empty chassis from hostile Lord control and transfers the exact ejected pilot into the same raid Lord. Hacking removes stale hostile Lord control before converting the same Frame; recovery and player boarding reuse that chassis. An operational piloted Frame follows a vanilla exit-map job during retreat and retains exclusive cockpit ownership when it becomes a world pawn. This remains a focused development fixture: general faction composition, raid frequency and production spawning are later work.
+The active raid and retreat states survive fresh-process save/load. Downing removes the empty chassis from hostile Lord control and transfers the exact ejected pilot into the same raid Lord. Hacking removes stale hostile Lord control before converting the same Wartrooper; recovery and player boarding reuse that chassis. An operational piloted Wartrooper follows a vanilla exit-map job during retreat and retains exclusive cockpit ownership when it becomes a world pawn. This remains a focused development fixture: general faction composition, raid frequency and production spawning are later work.
 
 ---
 
@@ -522,7 +537,7 @@ Names are provisional.
 A clean internal API could look conceptually like this:
 
 ```text
-CompPilotableMech
+CompPilotableWartrooper
 
 Pilot
 HasPilot
@@ -536,7 +551,7 @@ EmergencyEject()
 And:
 
 ```text
-CompFrameLoadout
+CompWartrooperLoadout
 
 InstalledWeapon
 RememberedDroppedWeapon
@@ -553,25 +568,25 @@ Because the framework only supports this mod, simplicity is more valuable than a
 
 ---
 
-## 13. Initial MVP
+## 13. Original MVP contract and regression checklist
 
-Do not expand content until one ugly debug Frame proves the complete vertical slice:
+The original debug machine established this vertical slice. Revalidate these behaviors before expanding production content:
 
-1. spawn Frame
-2. select pilot -> right-click Frame -> Board Frame
+1. spawn Wartrooper
+2. select pilot -> right-click Wartrooper -> Board Wartrooper
 3. pilot walks over and is stored correctly
-4. piloted Frame becomes normally draftable
+4. piloted Wartrooper becomes normally draftable
 5. `R` drafts/undrafts
 6. normal right-click movement works
 7. normal right-click attack works
 8. the chosen attack continues beyond one burst until normal job completion/cancellation
-9. group movement/attack works for multiple selected Frames
+9. group movement/attack works for multiple selected Wartroopers
 10. save and reload while embarked
 11. same pilot still exists correctly inside
 12. disembark restores the pawn
-13. downed Frame safely ejects pilot
-14. dead/destroyed Frame safely ejects pilot
-15. unpiloted Frame cannot operate
+13. downed Wartrooper safely ejects pilot
+14. dead/destroyed Wartrooper safely ejects pilot
+15. unpiloted Wartrooper cannot operate
 
 ### First candidate manual result
 
@@ -579,7 +594,7 @@ The first lifecycle candidate successfully proved boarding, explicit pilot owner
 
 Human testing rejected its temporary control layer because:
 
-- boarding was initiated backwards from a Frame gizmo
+- boarding was initiated backwards from a Wartrooper gizmo
 - `R` did not draft normally
 - ordinary movement produced `Out of command range`
 - custom Move/Fire buttons were required
@@ -588,18 +603,18 @@ Human testing rejected its temporary control layer because:
 
 Those are implementation failures, not intended UX.
 
-Before recovery, hacking or enemy Frames, the MVP must pass ordinary Pawn-style control with **no Mechanitor/Overseer/command-range requirement** while preserving the already working pilot ownership/save/ejection lifecycle.
+Before extending production content, the baseline must still pass ordinary Pawn-style control with **no Mechanitor/Overseer/command-range requirement** while preserving the already working pilot ownership/save/ejection lifecycle.
 
 ---
 
 ## 14. Recommended Development Order
 
-After the MVP above, proceed incrementally.
+The original milestone order was incremental; already integrated systems remain part of the baseline.
 
 Suggested order:
 
 ```text
-1. Core Frame pawn
+1. Core Wartrooper pawn
 2. Pilot container
 3. Boarding / disembarking
 4. Ordinary Pawn-style draft/control integration
@@ -609,10 +624,10 @@ Suggested order:
 8. Downed/death emergency ejection
 9. Recovery of disabled chassis
 10. Hacking
-11. Enemy pilots / hostile Frames
+11. Enemy pilots / hostile Wartroopers
 12. Game-over and map-retention edge cases
 13. Pilot skill bridging
-14. Frame abilities
+14. Wartrooper abilities
 15. Pilot abilities / psycasts
 16. Physical single-Weapon loadout foundation (implemented)
 17. Power / utility add-ons
@@ -620,7 +635,7 @@ Suggested order:
 19. Additional chassis/content
 20. Progression/research
 21. Balance
-22. Faction-wide Frame integration
+22. Faction-wide Wartrooper integration
 ```
 
 Do not rigidly obey this order if implementation realities require small changes, but preserve the principle:
@@ -636,23 +651,23 @@ then polish
 
 ## 14.25. Proven Map and World Lifecycle
 
-The map-retention milestone establishes a strict ownership rule for every living pilot. At any moment the pilot is owned directly by exactly one of: a map, a spawned Frame cockpit, a world-owned Frame cockpit, `WorldPawns` or `PilotRecovery`.
+The map-retention milestone establishes a strict ownership rule for every living pilot. At any moment the pilot is owned directly by exactly one of: a map, a spawned Wartrooper cockpit, a world-owned Wartrooper cockpit, `WorldPawns` or `PilotRecovery`.
 
-Map removal detaches nested pilots before vanilla recursively enumerates map pawns. Free player colonists move to `PilotRecovery`; other pilots move to direct world-pawn ownership; the empty chassis continues through vanilla cleanup. A player pilot that exits the map inside a Frame keeps the outer world pawn alive. Destroying that off-map Frame moves the same pilot to recovery. Vanilla may still garbage-collect escaped hostile Frames, and that transaction intentionally discards the nested hostile pilot with the chassis.
+Map removal detaches nested pilots before vanilla recursively enumerates map pawns. Free player colonists move to `PilotRecovery`; other pilots move to direct world-pawn ownership; the empty chassis continues through vanilla cleanup. A player pilot that exits the map inside a Wartrooper keeps the outer world pawn alive. Destroying that off-map Wartrooper moves the same pilot to recovery. Vanilla may still garbage-collect escaped hostile Wartroopers, and that transaction intentionally discards the nested hostile pilot with the chassis.
 
 Automated tests cover the core of abandonment and temporary-map removal on a legitimate vanilla-generated secondary map. Full caravan boarding, gravship integration and transport-pod UI remain later gameplay work.
 
 ## 14.3. Proven Pilot Combat Skill Bridge
 
-Shooting and Melee now matter through the real Pawn stored in the cockpit. The live pilot's vanilla Shooting contribution feeds `ShootingAccuracyPawn`; the live Melee contribution feeds `MeleeHitChance`. Frame combat awards the corresponding vanilla-formula experience to that exact pilot for player and hostile operation.
+Shooting and Melee now matter through the real Pawn stored in the cockpit. The live pilot's vanilla Shooting contribution feeds `ShootingAccuracyPawn`; the live Melee contribution feeds `MeleeHitChance`. Wartrooper combat awards the corresponding vanilla-formula experience to that exact pilot for player and hostile operation.
 
 The chassis owns no skills and stores no copied progression. Swapping pilots changes effectiveness immediately, save/load preserves the pilot's original records, ejection removes the contribution, and recovery alone cannot restore it. Pilot capacities, traits, genes, ideology, apparel and hediffs are deliberately excluded. Dodge, aim time, cooldown, movement, abilities and any custom Piloting system remain deferred.
 
-## 14.4. Proven Machine-Owned Frame Ability
+## 14.4. Proven Machine-Owned Wartrooper Ability
 
-`ZF_DebugFrameOverdrive` proves an intrinsic ability whose owner, caster, cooldown and temporary effect are the Frame Pawn. A valid pilot enables operation but never receives or copies the ability state. The normal Core ability tracker, `Command_Ability`, casting job, cooldown and temporary hediff remain responsible for the complete lifecycle.
+`WT_DebugWartrooperOverdrive` proves an intrinsic ability whose owner, caster, cooldown and temporary effect are the Wartrooper Pawn. A valid pilot enables operation but never receives or copies the ability state. The normal Core ability tracker, `Command_Ability`, casting job, cooldown and temporary hediff remain responsible for the complete lifecycle.
 
-Fresh-process tests preserve the same ability instance and remaining effect/cooldown through loading, disembark, pilot replacement, downing, recovery, hostile capture and another load. A hostile operational Frame can self-cast the same ability through its existing vanilla combat ThinkTree and then continue fighting.
+Fresh-process tests preserve the same ability instance and remaining effect/cooldown through loading, disembark, pilot replacement, downing, recovery, hostile capture and another load. A hostile operational Wartrooper can self-cast the same ability through its existing vanilla combat ThinkTree and then continue fighting.
 
 The 300-tick effect, 900-tick cooldown and MoveSpeed modifier are deterministic development values rather than final balance. The next canonical milestone is pilot abilities and psycasts owned by the contained Pawn.
 
@@ -660,11 +675,11 @@ The 300-tick effect, 900-tick cooldown and MoveSpeed modifier are deterministic 
 
 ## 14.45. Proven Embarked Pilot Ability Bridge
 
-An embarked pilot keeps every personal ability, psycast, cooldown and psychic resource on the original pilot Pawn. The operational Frame supplies the spawned map position, target origin, warmup actor and job host required by RimWorld, Royalty, VEF and VPE pipelines. It never receives a copied pilot ability, ability tracker, VEF component, VPE state or psychic resource.
+An embarked pilot keeps every personal ability, psycast, cooldown and psychic resource on the original pilot Pawn. The operational Wartrooper supplies the spawned map position, target origin, warmup actor and job host required by RimWorld, Royalty, VEF and VPE pipelines. It never receives a copied pilot ability, ability tracker, VEF component, VPE state or psychic resource.
 
-The selected Frame forwards the real vanilla, Royalty, VEF and VPE commands. Self abilities still affect the pilot, targeted and ground abilities originate from the current Frame position, pilot swaps move no state, and disembark/ejection cancel transient targeting safely. Hostile Frames can use AI-valid pilot abilities while the same ownership rules remain in force.
+The selected Wartrooper forwards supported real vanilla, Royalty and VEF commands. Unsupported owner-dependent VPE warmups are blocked with a reason. Self abilities still affect the pilot, targeted and ground abilities originate from the current Wartrooper position, pilot swaps move no state, and disembark/ejection cancel transient targeting safely. Hostile Wartroopers can use AI-valid pilot abilities while the same ownership rules remain in force.
 
-Compatibility is deliberately pipeline-based. Core has no VEF/VPE reference. The optional VEF assembly loads only with VEF, uses its public ability objects and job driver, and contains the narrow VPE warmup adaptation discovered in the installed 1.6 assemblies. Mods that bypass both supported ability pipelines or require a truly spawned owner may need their own later adapter. Ability loadouts remain outside this milestone.
+Compatibility is deliberately pipeline-based. Core has no VEF/VPE reference. The optional VEF assembly loads only with VEF and uses its public ability objects and job driver. The later compatibility-first core removed the experimental VPE warmup adaptation; owner-dependent VPE warmups are unsupported while embarked. Mods that bypass both supported ability pipelines or require a truly spawned owner may need their own later adapter. Ability loadouts remain outside this milestone.
 
 ## 14.5. Combined-Arms Principle
 
@@ -673,9 +688,9 @@ Mechs are intended to become common and dangerous military assets, but they must
 The mod should support colonies that:
 
 - invest heavily into their own mech forces
-- field only a small number of elite Frames
+- field only a small number of elite Wartroopers
 - recover and reuse enemy machines
-- specialize in disabling and hacking hostile Frames
+- specialize in disabling and hacking hostile Wartroopers
 - deliberately avoid using mechs and instead build dedicated anti-mecha infantry forces
 
 Future anti-mecha options may include things such as:
@@ -697,13 +712,13 @@ The important rule is:
 Mechs should reshape warfare.
 They should not invalidate the rest of RimWorld warfare.
 
-### Permanent humanoid Frame damage foundation
+### Permanent humanoid Wartrooper damage foundation
 
-The debug chassis now uses the original 25-part `ZF_HumanoidFrameBody`. Real Pawn body parts and capacities degrade Manipulation, Moving, and Sight. Torso/Core loss destroys; Head/Cockpit loss or incapable Moving disables; accumulated peripheral injury, pain shock, Manipulation, and Sight do not define Frame death.
+The debug chassis now uses the original 25-part `WT_HumanoidWartrooperBody`. Real Pawn body parts and capacities degrade Manipulation, Moving, and Sight. Torso/Core loss destroys; Head/Cockpit loss or incapable Moving disables; accumulated peripheral injury, pain shock, Manipulation, and Sight do not define Wartrooper death.
 
-Internal Cockpit injury can transfer definition-driven damage to the exact contained pilot through normal human damage and armor. Contained pilots receive normal ThingOwner/Pawn temporal simulation with independent JobTracker execution suppressed, and Downed or Kill transitions eject before ownership or corpse creation can become invalid. A healthy hostile or factionless Frame abandoned by its pilot is inert and hackable.
+Internal Cockpit injury can transfer definition-driven damage to the exact contained pilot through normal human damage and armor. Contained pilots receive normal ThingOwner/Pawn temporal simulation with independent JobTracker execution suppressed, and Downed or Kill transitions eject before ownership or corpse creation can become invalid. A healthy hostile or factionless Wartrooper abandoned by its pilot is inert and hackable.
 
-The exact pilot may self-tend through a save-safe Frame job using only their own inventory and Medicine skill. Development recovery no longer reconstructs missing parts. Construction work, material reconstruction, timed hacking redesign, Docking Bays, and service logistics remain assigned to the next Frame Service & Docking milestone.
+The exact pilot may self-tend through a save-safe Wartrooper job using only their own inventory and Medicine skill. Development recovery no longer reconstructs missing parts. Construction work, material reconstruction, timed hacking redesign, Docking Bays, and service logistics remain assigned to the next Wartrooper Service & Docking milestone.
 ```
 
 ---
@@ -765,7 +780,7 @@ Avoid recreating Coventech's very large slot-heavy interface.
 
 Do not spend custom UI space recreating normal Pawn controls. Drafting, movement and ordinary attack orders belong to normal Pawn interaction semantics.
 
-The implemented Frame inspect tab is compact and data-driven. It identifies and renames the chassis, shows real health-derived condition, reads the exact cockpit pilot and physical Weapon/Utility/Power objects, and exposes derived addon power without saving display copies. Pilot inspection reuses vanilla character and health drawers on the contained Pawn without temporary spawning. Hostile and factionless Frames use the same panel read-only. Existing command bars remain authoritative for combat, Frame abilities, pilot abilities and psycasts.
+The implemented Wartrooper inspect tab is compact and data-driven. It identifies and renames the chassis, shows real health-derived condition, reads the exact cockpit pilot and physical Weapon/Utility/Power objects, and exposes derived addon power without saving display copies. Pilot inspection reuses vanilla character and health drawers on the contained Pawn without temporary spawning. Hostile and factionless Wartroopers use the same panel read-only. Existing command bars remain authoritative for combat, Wartrooper abilities, pilot abilities and psycasts.
 
 ---
 
@@ -880,27 +895,6 @@ The framework is allowed to be opinionated because it belongs to one mod.
 
 ---
 
-## 19.5. Zenith Frame RPG Heritage
-
-The name **Zenith Frame** comes from an older original tabletop mecha RPG project by the author: **Zenith Frame RPG**.
-
-The RimWorld mod does not need to reproduce that RPG's universe or mechanics literally, but it may deliberately reuse or reinterpret some of its terminology and design DNA.
-
-Especially relevant legacy ideas include:
-
-- humanoid machines called **Frames / Zenith Frames**
-- clear separation between pilot identity and machine identity
-- mass-production chassis alongside specialized / experimental machines
-- progression through machine parts, equipment and recovered battlefield resources
-- multiple technological / industrial philosophies rather than every chassis being a generic stat upgrade
-- old lines such as **GENBU**, **OMEN** and **ANGEL**, which may later inspire technology grades, chassis families, research eras or other homage systems
-
-Do not force these concepts into the MVP.
-
-Treat them as a reservoir of naming, progression and setting ideas for later design work.
-
----
-
 ## 20. Long-Term Gameplay Vision
 
 Once the foundation is mature, the mod should support a setting where humanoid mechs become central to faction warfare.
@@ -916,7 +910,7 @@ Possible future combat compositions:
 or:
 
 ```text
-several standardized general-purpose frames
+several standardized general-purpose wartroopers
 1 high-end ace unit
 support infantry
 ```
@@ -926,7 +920,7 @@ Different factions can eventually develop identities through:
 - preferred chassis families
 - different levels of mech technology
 - standardized vs improvised loadouts
-- specialist frames
+- specialist wartroopers
 - elite pilots
 - recovered or stolen equipment
 - autonomous systems where appropriate
@@ -965,37 +959,37 @@ simple architecture that cleanly supports the actual mod
 
 prefer the second.
 
-The intended end result is **ZENITH FRAME: RIMWARD - Mecha Warfare**: a RimWorld mod where humanoid mechs become a major part of planetary warfare through specialized chassis, modular loadouts, enemy mech pilots, battlefield recovery and meaningful anti-mecha counterplay.
+The intended end result is **WARTROOPERS: Manned Mecha Warfare**: a RimWorld mod where humanoid mechs become a major part of planetary warfare through specialized chassis, modular loadouts, enemy mech pilots, battlefield recovery and meaningful anti-mecha counterplay.
 
 Everything else is subordinate to making that loop reliable and fun.
 
 ---
 
-## 22. Frame Service and Docking milestone
+## 22. Wartrooper Service and Docking milestone
 
-The first garage loop is implemented on `feat/frame-service-docking` without changing `main`.
+The garage loop was implemented and integrated into the baseline.
 
-- Construction repairs real mechanical injuries and gains XP; Frames do not heal structural damage naturally.
+- Construction repairs real mechanical injuries and gains XP; Wartroopers do not heal structural damage naturally.
 - Recoverable common-ancestor missing parts require chassis-defined work and physical Steel, then restore through the normal health API.
 - Torso and Core remain fatal and cannot be reconstructed.
-- hostile or factionless empty Frames own persistent Intellectual-scaled hacking progress with Core-only feedback and no Odyssey dependency.
+- hostile or factionless empty Wartroopers own persistent Intellectual-scaled hacking progress with Core-only feedback and no Odyssey dependency.
 - boarding takes 300 ticks normally and 60 ticks on the derived 3x3 Docking Bay.
 - Docked repair, reconstruction, and module service run at five times normal work speed.
-- the visual Frame tab queues exact stored Things in all six physical addon categories for Construction service, up to one ordered intent per category.
+- the visual Wartrooper tab queues exact stored Things in all six physical addon categories for Construction service, up to one ordered intent per category.
 - active worker-specific service locks combat and every ability path while preserving the exact pilot, body, loadout, ability instances, and cooldowns.
 - undocked removals drop exact modules nearby; docked removals and replacements queue same-worker hauling into valid nearby storage.
 
-## 23. Modular Frame Anatomy / Loadout 2.0
+## 23. Modular Wartrooper Anatomy / Loadout 2.0
 
-The permanent machine vocabulary is `Chassis`, `Head`, `Shoulder`, `Primary Weapon`, `Offhand`, `Utility`, and `Power`. Chassis is the actual `FramePawn` definition and cannot be equipped or removed. The six configurable categories each have capacity one on the development chassis. Weapon stays in `Pawn_EquipmentTracker`; every other category has one dedicated physical `ThingOwner`. The old serialized enum values remain fixed and the three new categories are appended.
+The permanent machine vocabulary is `Chassis`, `Head`, `Shoulder`, `Primary Weapon`, `Offhand`, `Utility`, and `Power`. Chassis is the actual `WartrooperPawn` definition and cannot be equipped or removed. The six configurable categories each have capacity one on the development chassis. Weapon stays in `Pawn_EquipmentTracker`; every other category has one dedicated physical `ThingOwner`. The old serialized enum values remain fixed and the three new categories are appended.
 
 Module effects derive from the exact installed Thing. Passive projections require the configured body-part-group mount. Powered projections additionally require the generalized global static budget to cover the sum of every positive non-Power draw. A deficit disables every positive-draw powered effect together; it does not remove modules or passive effects. Reconciliation restores missing projections and removes stale ones after load, power changes, and body reconstruction.
 
-The development Sensor Helmet changes real Frame Sight and therefore normal ShootingAccuracy calculation. The Beam Sword retains its Manipulation penalty without power and gains a normal melee verb with power. The zero-draw Shield retains its passive cost and contributes armor only to configured body groups while vanilla `ArmorUtility` owns resolution. The Shoulder System's exact Thing deep-owns its normal Ability and cooldown, so storage, save/load, pilot replacement, and transfer to another Frame preserve state.
+The development Sensor Helmet changes real Wartrooper Sight and therefore normal ShootingAccuracy calculation. The Beam Sword retains its Manipulation penalty without power and gains a normal melee verb with power. The zero-draw Shield retains its passive cost and contributes armor only to configured body groups while vanilla `ArmorUtility` owns resolution. The Shoulder System's exact Thing deep-owns its normal Ability and cooldown, so storage, save/load, pilot replacement, and transfer to another Wartrooper preserve state.
 
-Frame weapons are ordinary haulable and storable Things, but central equipment eligibility rejects their use by ordinary Pawns and rejects unmarked human weapons on Frames. Service, hacking, world ownership, mount destruction/reconstruction, downing, and salvage preserve exact physical identities. The Test Frame composes Torso, intrinsic chassis Head, physical Helmet, and physical Shoulder through native render nodes. Primary/secondary masks and separate visor overlays support chassis-owned livery; see `FRAME_RENDERING.md` and `FRAME_ART_TEMPLATE.md`. Weapon sockets remain deferred.
+Wartrooper weapons are ordinary haulable and storable Things, but central equipment eligibility rejects their use by ordinary Pawns and rejects unmarked human weapons on Wartroopers. Service, hacking, world ownership, mount destruction/reconstruction, downing, and salvage preserve exact physical identities. The Test Wartrooper composes Torso, intrinsic chassis Head, physical Helmet, and physical Shoulder through native render nodes. Primary/secondary masks and separate visor overlays support chassis-owned livery; see `WARTROOPER_RENDERING.md` and `WARTROOPER_ART_TEMPLATE.md`. Weapon sockets remain deferred.
 
 
 ## Compatibility-first core candidate
 
-The current implementation contract is in ARCHITECTURE.md and COMPATIBILITY_CORE.md. Frame-native execution and pilot-owned state replace the earlier scoped spatial projection. Contained pilots receive ordinary temporal ticking with independent jobs suppressed. The subclass remains for local lifecycle safety; exact thingClass injection remains a stated compatibility boundary. VEF is an explicitly packaged framework adapter. VPE owner-dependent warmup is unsupported while embarked and its generated-lambda transpiler is removed. No production chassis, research, faction content or new balance is part of this milestone.
+The current implementation contract is in ARCHITECTURE.md and COMPATIBILITY_CORE.md. Wartrooper-native execution and pilot-owned state replace the earlier scoped spatial projection. Contained pilots receive ordinary temporal ticking with independent jobs suppressed. The subclass remains for local lifecycle safety; exact thingClass injection remains a stated compatibility boundary. VEF is an explicitly packaged framework adapter. VPE owner-dependent warmup is unsupported while embarked and its generated-lambda transpiler is removed. No production chassis, research, faction content or new balance is part of this milestone.

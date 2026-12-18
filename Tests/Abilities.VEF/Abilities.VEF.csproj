@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net472</TargetFramework><AssemblyName>ZenithFrame.AbilityTests.VEF</AssemblyName><NuGetAudit>false</NuGetAudit></PropertyGroup>
+  <PropertyGroup><TargetFramework>net472</TargetFramework><AssemblyName>Wartroopers.AbilityTests.VEF</AssemblyName><NuGetAudit>false</NuGetAudit></PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Source/ZenithFrame/ZenithFrame.csproj" />
+    <ProjectReference Include="../../Source/Wartroopers/Wartroopers.csproj" />
     <Reference Include="VEF"><HintPath>$(VEFDir)/1.6/Assemblies/VEF.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="CheckVEFReference" BeforeTargets="ResolveReferences">

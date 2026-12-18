@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BodyPartGroupDef><defName>WT_WartrooperHeadMount</defName><label>Wartrooper head mount</label><listOrder>120</listOrder></BodyPartGroupDef>
+  <BodyPartGroupDef><defName>WT_WartrooperShoulderMount</defName><label>Wartrooper shoulder mount</label><listOrder>121</listOrder></BodyPartGroupDef>
+  <BodyPartGroupDef><defName>WT_WartrooperOffhandMount</defName><label>Wartrooper offhand mount</label><listOrder>122</listOrder></BodyPartGroupDef>
+  <BodyPartGroupDef><defName>WT_WartrooperShieldCoverage</defName><label>Wartrooper shield coverage</label><listOrder>123</listOrder></BodyPartGroupDef>
+
+  <BodyPartDef Name="WT_WartrooperPartBase" Abstract="True">
+    <hitPoints>20</hitPoints>
+    <bleedRate>0</bleedRate>
+    <solid>true</solid>
+    <alive>false</alive>
+    <skinCovered>false</skinCovered>
+    <canScarify>false</canScarify>
+    <canSuggestAmputation>false</canSuggestAmputation>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperTorso</defName><label>torso</label><hitPoints>80</hitPoints><frostbiteVulnerability>0.01</frostbiteVulnerability></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperCore</defName><label>core</label><hitPoints>35</hitPoints><delicate>true</delicate></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperCockpit</defName><label>cockpit</label><hitPoints>40</hitPoints></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperHeadAssembly</defName><label>head assembly</label><hitPoints>35</hitPoints></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperOptic</defName><label>optic</label><hitPoints>10</hitPoints><delicate>true</delicate><tags><li>SightSource</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperSensorArray</defName><label>sensor array</label><hitPoints>18</hitPoints><delicate>true</delicate><tags><li>SightSource</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperArm</defName><label>arm</label><hitPoints>42</hitPoints><tags><li>ManipulationLimbCore</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperForearm</defName><label>forearm</label><hitPoints>30</hitPoints><tags><li>ManipulationLimbSegment</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperManipulator</defName><label>manipulator</label><hitPoints>24</hitPoints><tags><li>ManipulationLimbSegment</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperDigit</defName><label>digit</label><hitPoints>8</hitPoints><tags><li>ManipulationLimbDigit</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperLeg</defName><label>leg</label><hitPoints>50</hitPoints><tags><li>MovingLimbCore</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperLowerLeg</defName><label>lower leg</label><hitPoints>36</hitPoints><tags><li>MovingLimbSegment</li><li>Mirrored</li></tags></BodyPartDef>
+  <BodyPartDef ParentName="WT_WartrooperPartBase"><defName>WT_WartrooperFoot</defName><label>foot</label><hitPoints>26</hitPoints><tags><li>MovingLimbSegment</li><li>Mirrored</li></tags></BodyPartDef>
+
+  <BodyDef>
+    <defName>WT_HumanoidWartrooperBody</defName>
+    <label>humanoid Wartrooper</label>
+    <corePart>
+      <def>WT_WartrooperTorso</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li><li>WT_WartrooperShoulderMount</li><li>WT_WartrooperShieldCoverage</li></groups>
+      <parts>
+        <li><def>WT_WartrooperCore</def><coverage>0.10</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>WT_WartrooperCockpit</def><coverage>0.12</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li>
+          <def>WT_WartrooperHeadAssembly</def><coverage>0.12</coverage><height>Top</height><groups><li>UpperHead</li><li>FullHead</li><li>WT_WartrooperHeadMount</li></groups>
+          <parts>
+            <li><def>WT_WartrooperOptic</def><customLabel>left optic</customLabel><coverage>0.12</coverage><groups><li>Eyes</li><li>FullHead</li></groups><flipGraphic>true</flipGraphic></li>
+            <li><def>WT_WartrooperOptic</def><customLabel>right optic</customLabel><coverage>0.12</coverage><groups><li>Eyes</li><li>FullHead</li></groups></li>
+            <li><def>WT_WartrooperSensorArray</def><coverage>0.18</coverage><groups><li>UpperHead</li><li>FullHead</li></groups></li>
+          </parts>
+        </li>
+        <li>
+          <def>WT_WartrooperArm</def><customLabel>left arm</customLabel><coverage>0.16</coverage><flipGraphic>true</flipGraphic><groups><li>Arms</li><li>WT_WartrooperShieldCoverage</li></groups>
+          <parts><li><def>WT_WartrooperForearm</def><customLabel>left forearm</customLabel><coverage>0.55</coverage><flipGraphic>true</flipGraphic><groups><li>Arms</li><li>WT_WartrooperShieldCoverage</li></groups>
+            <parts><li><def>WT_WartrooperManipulator</def><customLabel>left manipulator</customLabel><coverage>0.42</coverage><flipGraphic>true</flipGraphic><groups><li>Hands</li><li>LeftHand</li><li>WT_WartrooperOffhandMount</li><li>WT_WartrooperShieldCoverage</li></groups>
+              <parts>
+                <li><def>WT_WartrooperDigit</def><customLabel>left digit 1</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>LeftHand</li></groups></li>
+                <li><def>WT_WartrooperDigit</def><customLabel>left digit 2</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>LeftHand</li></groups></li>
+                <li><def>WT_WartrooperDigit</def><customLabel>left digit 3</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>LeftHand</li></groups></li>
+              </parts>
+            </li></parts>
+          </li></parts>
+        </li>
+        <li>
+          <def>WT_WartrooperArm</def><customLabel>right arm</customLabel><coverage>0.16</coverage><groups><li>Arms</li></groups>
+          <parts><li><def>WT_WartrooperForearm</def><customLabel>right forearm</customLabel><coverage>0.55</coverage><groups><li>Arms</li></groups>
+            <parts><li><def>WT_WartrooperManipulator</def><customLabel>right manipulator</customLabel><coverage>0.42</coverage><groups><li>Hands</li><li>RightHand</li></groups>
+              <parts>
+                <li><def>WT_WartrooperDigit</def><customLabel>right digit 1</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>RightHand</li></groups></li>
+                <li><def>WT_WartrooperDigit</def><customLabel>right digit 2</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>RightHand</li></groups></li>
+                <li><def>WT_WartrooperDigit</def><customLabel>right digit 3</customLabel><coverage>0.09</coverage><groups><li>Hands</li><li>RightHand</li></groups></li>
+              </parts>
+            </li></parts>
+          </li></parts>
+        </li>
+        <li>
+          <def>WT_WartrooperLeg</def><customLabel>left leg</customLabel><coverage>0.14</coverage><height>Bottom</height><flipGraphic>true</flipGraphic><groups><li>Legs</li></groups>
+          <parts><li><def>WT_WartrooperLowerLeg</def><customLabel>left lower leg</customLabel><coverage>0.58</coverage><height>Bottom</height><flipGraphic>true</flipGraphic><groups><li>Legs</li></groups>
+            <parts><li><def>WT_WartrooperFoot</def><customLabel>left foot</customLabel><coverage>0.38</coverage><height>Bottom</height><flipGraphic>true</flipGraphic><groups><li>Feet</li></groups></li></parts>
+          </li></parts>
+        </li>
+        <li>
+          <def>WT_WartrooperLeg</def><customLabel>right leg</customLabel><coverage>0.14</coverage><height>Bottom</height><groups><li>Legs</li></groups>
+          <parts><li><def>WT_WartrooperLowerLeg</def><customLabel>right lower leg</customLabel><coverage>0.58</coverage><height>Bottom</height><groups><li>Legs</li></groups>
+            <parts><li><def>WT_WartrooperFoot</def><customLabel>right foot</customLabel><coverage>0.38</coverage><height>Bottom</height><groups><li>Feet</li></groups></li></parts>
+          </li></parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+</Defs>
