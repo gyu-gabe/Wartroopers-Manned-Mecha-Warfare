@@ -5,6 +5,8 @@
   <BodyPartGroupDef><defName>WT_WartrooperOffhandMount</defName><label>Wartrooper offhand mount</label><listOrder>122</listOrder></BodyPartGroupDef>
   <BodyPartGroupDef><defName>WT_WartrooperShieldCoverage</defName><label>Wartrooper shield coverage</label><listOrder>123</listOrder></BodyPartGroupDef>
 
+  <BodyPartGroupDef><defName>WT_WartrooperShoulderCoverage</defName><label>Wartrooper shoulder coverage</label><listOrder>124</listOrder></BodyPartGroupDef>
+
   <BodyPartDef Name="WT_WartrooperPartBase" Abstract="True">
     <hitPoints>20</hitPoints>
     <bleedRate>0</bleedRate>
@@ -37,7 +39,7 @@
       <def>WT_WartrooperTorso</def>
       <height>Middle</height>
       <depth>Outside</depth>
-      <groups><li>Torso</li><li>WT_WartrooperShoulderMount</li><li>WT_WartrooperShieldCoverage</li></groups>
+      <groups><li>Torso</li><li>WT_WartrooperShoulderMount</li><li>WT_WartrooperShoulderCoverage</li><li>WT_WartrooperShieldCoverage</li></groups>
       <parts>
         <li><def>WT_WartrooperCore</def><coverage>0.10</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
         <li><def>WT_WartrooperCockpit</def><coverage>0.12</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
@@ -50,7 +52,7 @@
           </parts>
         </li>
         <li>
-          <def>WT_WartrooperArm</def><customLabel>left arm</customLabel><coverage>0.16</coverage><flipGraphic>true</flipGraphic><groups><li>Arms</li><li>WT_WartrooperShieldCoverage</li></groups>
+          <def>WT_WartrooperArm</def><customLabel>left arm</customLabel><coverage>0.16</coverage><flipGraphic>true</flipGraphic><groups><li>Arms</li><li>WT_WartrooperShoulderCoverage</li><li>WT_WartrooperShieldCoverage</li></groups>
           <parts><li><def>WT_WartrooperForearm</def><customLabel>left forearm</customLabel><coverage>0.55</coverage><flipGraphic>true</flipGraphic><groups><li>Arms</li><li>WT_WartrooperShieldCoverage</li></groups>
             <parts><li><def>WT_WartrooperManipulator</def><customLabel>left manipulator</customLabel><coverage>0.42</coverage><flipGraphic>true</flipGraphic><groups><li>Hands</li><li>LeftHand</li><li>WT_WartrooperOffhandMount</li><li>WT_WartrooperShieldCoverage</li></groups>
               <parts>
@@ -62,7 +64,7 @@
           </li></parts>
         </li>
         <li>
-          <def>WT_WartrooperArm</def><customLabel>right arm</customLabel><coverage>0.16</coverage><groups><li>Arms</li></groups>
+          <def>WT_WartrooperArm</def><customLabel>right arm</customLabel><coverage>0.16</coverage><groups><li>Arms</li><li>WT_WartrooperShoulderCoverage</li></groups>
           <parts><li><def>WT_WartrooperForearm</def><customLabel>right forearm</customLabel><coverage>0.55</coverage><groups><li>Arms</li></groups>
             <parts><li><def>WT_WartrooperManipulator</def><customLabel>right manipulator</customLabel><coverage>0.42</coverage><groups><li>Hands</li><li>RightHand</li></groups>
               <parts>

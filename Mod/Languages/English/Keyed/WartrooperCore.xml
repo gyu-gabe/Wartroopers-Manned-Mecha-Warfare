@@ -118,4 +118,10 @@
   <WT_MoreIssues>+{0} more</WT_MoreIssues>
   <WT_ModuleArmorExplanation>Wartrooper module armor ({0}): {1}</WT_ModuleArmorExplanation>
   <WT_PilotSkillExplanation>Pilot {0} ({1}): {2}</WT_PilotSkillExplanation>
+  <WT_InspectPowerCapped>Addon power: {0} required / {1} effective ({2} raw)</WT_InspectPowerCapped>
+  <WT_PowerSummaryCapped>Addon power  {0} / {1} ({2} raw)</WT_PowerSummaryCapped>
+  <WT_RetryAssembly>Retry chassis assembly</WT_RetryAssembly>
+  <WT_RetryAssemblyDesc>The construction materials and work are already paid. Retry creating the empty chassis.</WT_RetryAssemblyDesc>
+  <WT_WeaponUnpowered>The primary weapon has insufficient addon power or is inactive.</WT_WeaponUnpowered>
+  <WT_WeaponRequiresChassis>This weapon must be installed on a Wartrooper.</WT_WeaponRequiresChassis>
 </LanguageData>

@@ -44,6 +44,8 @@ namespace Wartroopers
         public int headCapacity = 1;
         public int shoulderCapacity = 1;
         public int offhandCapacity = 1;
+        // Debug/legacy definitions without a threshold retain full raw output.
+        public int powerEfficiencyThreshold = int.MaxValue;
         public ThingDef defaultWeapon;
         public ThingDef defaultUtility;
         public ThingDef defaultPower;
@@ -123,7 +125,16 @@ namespace Wartroopers
         public Thing InstalledShoulder => First(shoulders);
         public Thing InstalledOffhand => First(offhands);
         public ThingWithComps RememberedDroppedWeapon => Wartrooper.mindState?.droppedWeapon as ThingWithComps ?? rememberedDroppedWeapon;
-        public int AvailableAddonPower => Math.Max(0, Extension(InstalledPower)?.powerOutput ?? 0);
+        public int RawAddonPower => Math.Max(0, Extension(InstalledPower)?.powerOutput ?? 0);
+        public int AvailableAddonPower
+        {
+            get
+            {
+                int raw = RawAddonPower;
+                int threshold = Math.Max(0, Props.powerEfficiencyThreshold);
+                return raw <= threshold ? raw : threshold + (raw - threshold) / 2;
+            }
+        }
         public int RequiredAddonPower => InstalledModules
             .Where(module => Extension(module)?.category != WartrooperAddonCategory.Power)
             .Sum(module => Math.Max(0, Extension(module)?.powerDraw ?? 0));
@@ -546,7 +557,8 @@ namespace Wartroopers
                 "WT_InspectSlot".Translate(WartrooperText.Category(WartrooperAddonCategory.Offhand), ModuleLabel(InstalledOffhand)).ToString(),
                 "WT_InspectSlot".Translate(WartrooperText.Category(WartrooperAddonCategory.Utility), ModuleLabel(InstalledUtility)).ToString(),
                 "WT_InspectSlot".Translate(WartrooperText.Category(WartrooperAddonCategory.Power), ModuleLabel(InstalledPower)).ToString(),
-                "WT_InspectPower".Translate(RequiredAddonPower, AvailableAddonPower).ToString()
+                (RawAddonPower == AvailableAddonPower ? "WT_InspectPower".Translate(RequiredAddonPower, AvailableAddonPower) :
+                    "WT_InspectPowerCapped".Translate(RequiredAddonPower, AvailableAddonPower, RawAddonPower)).ToString()
             });
         }
 

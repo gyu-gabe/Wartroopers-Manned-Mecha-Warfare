@@ -100,7 +100,7 @@ effectiveOutput = min(R, L) + floor(max(0, R - L) / 2)
 
 For Legacy (L=4), raw 4, 6, 8, 10, 12, 16 give effective 4, 5, 6, 7, 8, 10. No fuel, heat, charge, temporal energy consumption or budget priority micromanagement. Installed positive-draw non-Power modules compete for this static budget; preserve the existing global deficit behavior (powered effects all disabled together, passive effects persist while mounted). At budget deficit the chassis still moves and its native/pilot abilities still operate if otherwise valid. Power-dependent primary weapons must obey their powered attack gating; inspect the existing native verb integration rather than globally patching ordinary weapons. Base output alone does not ensure a complete standard kit is fully powered: explicitly check effective capacity against its total draw, and tune any unintended nonfunctional standard loadouts.
 
-This soft cap is a production design change to the current raw-output debug implementation, not yet implemented. Derive it live from the exact installed Power and chassis definition; no saved active flag or extra serialized pool.
+The first T0 production implementation derives the soft cap live from the exact installed Power and chassis definition, with no saved active flag or extra serialized pool. The original debug chassis remains uncapped. Runtime verification is pending.
 
 ## 4. Production content scope and visual customization
 

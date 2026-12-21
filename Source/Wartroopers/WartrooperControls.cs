@@ -102,13 +102,16 @@ namespace Wartroopers
                 if (!(gizmo is Command_Ability)) yield return gizmo;
 
             if (Faction != Faction.OfPlayer || !Spawned || !Cockpit.HasPilot) yield break;
-            if (Cockpit.CanTakePlayerOrders && abilities != null)
+            if (Cockpit.CanTakePlayerOrders)
             {
-                foreach (Ability ability in abilities.AllAbilitiesForReading)
+                if (abilities != null)
                 {
-                    if (!ability.GizmosVisible()) continue;
-                    foreach (Command command in ability.GetGizmos())
-                        yield return command;
+                    foreach (Ability ability in abilities.AllAbilitiesForReading)
+                    {
+                        if (!ability.GizmosVisible()) continue;
+                        foreach (Command command in ability.GetGizmos())
+                            yield return command;
+                    }
                 }
 
                 foreach (Ability ability in Loadout.ActiveModuleAbilities())
@@ -164,7 +167,8 @@ namespace Wartroopers
     public sealed class Verb_WartrooperShot : Verb_Shoot
     {
         public override bool Available() => base.Available() && CasterPawn is WartrooperPawn wartrooper &&
-            wartrooper.Cockpit.CanTakePlayerOrders && wartrooper.Drafted;
+            wartrooper.Cockpit.CanTakePlayerOrders && wartrooper.Drafted &&
+            wartrooper.Loadout.IsModulePowered(wartrooper.Loadout.InstalledWeapon);
         protected override bool TryCastShot() => Available() && base.TryCastShot();
     }
 
@@ -172,7 +176,8 @@ namespace Wartroopers
     {
         public override bool Available()
         {
-            if (!base.Available() || !(CasterPawn is WartrooperPawn wartrooper)) return false;
+            if (!base.Available() || !(CasterPawn is WartrooperPawn wartrooper) ||
+                !wartrooper.Loadout.IsModulePowered(wartrooper.Loadout.InstalledWeapon)) return false;
             bool playerAutomaticFire = wartrooper.Cockpit.CanTakePlayerOrders && wartrooper.Drafted && wartrooper.drafter.FireAtWill;
             bool executingPlayerAttack = wartrooper.Cockpit.CanTakePlayerOrders && wartrooper.CurJob?.playerForced == true &&
                 wartrooper.CurJob.verbToUse is Verb_WartrooperShot;

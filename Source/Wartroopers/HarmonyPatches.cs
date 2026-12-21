@@ -212,6 +212,20 @@ namespace Wartroopers
         }
     }
 
+    [HarmonyPatch(typeof(EquipmentUtility), nameof(EquipmentUtility.CanEquip),
+        new[] { typeof(Thing), typeof(Pawn), typeof(string), typeof(bool) },
+        new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+    internal static class Patch_EquipmentUtility_CanEquip_WartrooperWeapons
+    {
+        private static void Postfix(Thing thing, Pawn pawn, ref string cantReason, ref bool __result)
+        {
+            if (!__result || CompWartrooperLoadout.Extension(thing)?.category != WartrooperAddonCategory.Weapon ||
+                pawn is WartrooperPawn) return;
+            __result = false;
+            cantReason = "WT_WeaponRequiresChassis".Translate();
+        }
+    }
+
     // Vanilla ranged orders reject anything that is not a colonist, colony mech,
     // or controllable subhuman. Wartroopers intentionally belong to none of those
     // categories, so only that control gate is bridged here. The resulting job
@@ -243,6 +257,10 @@ namespace Wartroopers
             else if (!pawn.Drafted)
             {
                 failStr = "IsNotDraftedLower".Translate(pawn.LabelShort, pawn);
+            }
+            else if (!wartrooper.Loadout.IsModulePowered(primary))
+            {
+                failStr = "WT_WeaponUnpowered".Translate();
             }
             else if (target.IsValid && !verb.CanHitTarget(target))
             {

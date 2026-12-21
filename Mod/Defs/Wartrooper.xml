@@ -143,6 +143,7 @@
     <graphicData><texPath>Things/Building/Furniture/Bed/Bed</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(3,3)</drawSize></graphicData>
     <statBases><MaxHitPoints>300</MaxHitPoints><WorkToBuild>1000</WorkToBuild><Mass>50</Mass><Flammability>0.5</Flammability><Beauty>-2</Beauty></statBases>
     <costList><Steel>100</Steel></costList><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Misc</designationCategory>
+    <researchPrerequisites><li>WT_IndustrialWartroopers</li></researchPrerequisites>
     <constructEffect>ConstructMetal</constructEffect>
   </ThingDef>
   <ThingDef ParentName="BaseWeapon">

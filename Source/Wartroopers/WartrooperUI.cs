@@ -34,6 +34,7 @@ namespace Wartroopers
         public Thing Utility { get; }
         public Thing Power { get; }
         public int AvailablePower { get; }
+        public int RawPower { get; }
         public int RequiredPower { get; }
         public WartrooperUtilityState UtilityState { get; }
         public WartrooperOperationalState OperationalState { get; }
@@ -73,6 +74,7 @@ namespace Wartroopers
             Utility = loadout?.InstalledUtility;
             Power = loadout?.InstalledPower;
             AvailablePower = loadout?.AvailableAddonPower ?? 0;
+            RawPower = loadout?.RawAddonPower ?? 0;
             RequiredPower = loadout?.RequiredAddonPower ?? 0;
             UtilityState = Utility == null ? WartrooperUtilityState.None :
                 loadout.IsUtilityPowered ? WartrooperUtilityState.Powered : WartrooperUtilityState.Unpowered;

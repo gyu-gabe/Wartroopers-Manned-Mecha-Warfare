@@ -422,7 +422,8 @@ namespace Wartroopers
             if (contextual != null) state += "  ·  " + contextual;
             Label(new Rect(x, y, width, RowHeight), state);
             Label(new Rect(x, y + RowHeight, width, RowHeight),
-                "WT_PowerSummary".Translate(data.RequiredPower, data.AvailablePower));
+                data.RawPower == data.AvailablePower ? "WT_PowerSummary".Translate(data.RequiredPower, data.AvailablePower) :
+                    "WT_PowerSummaryCapped".Translate(data.RequiredPower, data.AvailablePower, data.RawPower));
         }
 
         private static void DrawWartrooperIssues(WartrooperUiSnapshot data, float x, float y, float width, float height)

@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ResearchTabDef>
+    <defName>WT_ResearchTab</defName>
+    <label>Wartroopers</label>
+  </ResearchTabDef>
+  <ResearchProjectDef>
+    <defName>WT_IndustrialWartroopers</defName>
+    <label>Industrial Wartroopers</label>
+    <description>Build the Legacy chassis and manufacture its recommended industrial equipment separately. Unlock the Wartrooper fabricator and docking bay.</description>
+    <baseCost>1800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>WT_ResearchTab</tab>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>WT_IndustrialArmaments</defName>
+    <label>Industrial Armaments</label>
+    <description>Manufacture alternative industrial weapons, armor, control systems and reactors.</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>WT_ResearchTab</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>WT_IndustrialWartroopers</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>WT_WartrooperFabricator</defName>
+    <label>Wartrooper fabricator</label>
+    <description>Manufactures individual Wartrooper weapons and equipment. Chassis are assembled separately through Construction.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+    <placeWorkers><li>PlaceWorker_PreventInteractionSpotOverlap</li></placeWorkers>
+    <size>(3,1)</size>
+    <passability>PassThroughOnly</passability>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationCategory>Production</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <constructEffect>ConstructMetal</constructEffect>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Things/Building/Production/TableMachining</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.5,1.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>4500</WorkToBuild>
+      <MaxHitPoints>230</MaxHitPoints>
+      <Mass>80</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>WT_IndustrialWartroopers</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>WT_LegacyAssembly</defName>
+    <label>Legacy Wartrooper</label>
+    <description>Assemble one bare Legacy Wartrooper. Does not include any weapon, reactor or equipment. Finish construction to obtain the unpiloted chassis.</description>
+    <thingClass>Wartroopers.Building_WartrooperAssembly</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <selectable>true</selectable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <size>(1,1)</size>
+    <designationCategory>Production</designationCategory>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <constructEffect>ConstructMetal</constructEffect>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Wartroopers/Chassis/Debug/TestWartrooper/Torso_South</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.5,3.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>36000</WorkToBuild>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>330</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>600</Steel>
+      <Uranium>40</Uranium>
+      <ComponentIndustrial>20</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>WT_IndustrialWartroopers</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Wartroopers.WartrooperAssemblyExtension">
+        <pawnKind>WT_LegacyWartrooper</pawnKind>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BasePawn">
+    <defName>WT_LegacyWartrooper</defName>
+    <label>Legacy Wartrooper</label>
+    <description>An industrial humanoid combat chassis. The Legacy is rugged, slow and versatile. It needs a pilot and separately installed equipment.</description>
+    <thingClass>Wartroopers.WartrooperPawn</thingClass>
+    <modExtensions>
+      <li Class="Wartroopers.WartrooperDamageExtension">
+        <pilotTraumaFraction>0.5</pilotTraumaFraction>
+      </li>
+      <li Class="Wartroopers.WartrooperChassisVisualExtension">
+        <worldDrawSize>3.5</worldDrawSize>
+        <visualFamily>legacy-template</visualFamily>
+        <portraitZoom>0.43</portraitZoom>
+        <defaultPrimary>(1,1,1,1)</defaultPrimary>
+        <defaultSecondary>(1,1,1,1)</defaultSecondary>
+        <defaultVisor>(1,1,1,1)</defaultVisor>
+        <torso>
+          <south>Wartroopers/Chassis/Debug/TestWartrooper/Torso_South</south>
+          <sides>Wartroopers/Chassis/Debug/TestWartrooper/Torso_Sides</sides>
+          <north>Wartroopers/Chassis/Debug/TestWartrooper/Torso_North</north>
+        </torso>
+        <head>
+          <south>Wartroopers/Chassis/Debug/TestWartrooper/Head_South</south>
+          <sides>Wartroopers/Chassis/Debug/TestWartrooper/Head_Sides</sides>
+          <north>Wartroopers/Chassis/Debug/TestWartrooper/Head_North</north>
+        </head>
+        <headVisor>
+          <south>Wartroopers/Chassis/Debug/TestWartrooper/Head_South_v</south>
+          <sides>Wartroopers/Chassis/Debug/TestWartrooper/Head_Sides_v</sides>
+          <north>Wartroopers/Chassis/Debug/TestWartrooper/Head_North_v</north>
+        </headVisor>
+      </li>
+      <li Class="Wartroopers.WartrooperServiceExtension">
+        <reconstructionMaterial>Steel</reconstructionMaterial>
+        <reconstructionMaterialPerPartHp>0.1</reconstructionMaterialPerPartHp>
+        <reconstructionWorkPerPartHp>30</reconstructionWorkPerPartHp>
+        <repairWorkPerDamage>60</repairWorkPerDamage>
+        <serviceWork>600</serviceWork>
+        <hackingDefence>1200</hackingDefence>
+        <normalBoardingTicks>300</normalBoardingTicks>
+        <dockingSpeedMultiplier>5</dockingSpeedMultiplier>
+        <dockingStorageRadius>12</dockingStorageRadius>
+      </li>
+    </modExtensions>
+    <inspectorTabs>
+      <li>Wartroopers.ITab_WartrooperVisual</li>
+    </inspectorTabs>
+    <statBases>
+      <MoveSpeed>3.7</MoveSpeed>
+      <MarketValue>2400</MarketValue>
+      <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <Flammability>0</Flammability>
+      <MeatAmount>0</MeatAmount>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>250</ComfyTemperatureMax>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <InjuryHealingFactor>0</InjuryHealingFactor>
+      <ArmorRating_Heat>0.65</ArmorRating_Heat>
+      <Mass>330</Mass>
+    </statBases>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <fleshType>WT_WartrooperMechanical</fleshType>
+      <body>WT_HumanoidWartrooperBody</body>
+      <trainability>None</trainability>
+      <hideTrainingTab>true</hideTrainingTab>
+      <thinkTreeMain>WT_WartrooperIdle</thinkTreeMain>
+      <thinkTreeConstant>WT_WartrooperConstant</thinkTreeConstant>
+      <hasGenders>false</hasGenders>
+      <needsRest>false</needsRest>
+      <foodType>None</foodType>
+      <baseBodySize>1.5</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <lifeExpectancy>2500</lifeExpectancy>
+      <renderTree>WT_WartrooperModular</renderTree>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools>
+      <li>
+        <id>WT_WartrooperStrike</id>
+        <label>Wartrooper strike</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="Wartroopers.CompProperties_PilotableWartrooper" />
+      <li Class="Wartroopers.CompProperties_WartrooperLivery" />
+      <li Class="Wartroopers.CompProperties_WartrooperLoadout">
+        <weaponCapacity>1</weaponCapacity>
+        <utilityCapacity>1</utilityCapacity>
+        <powerCapacity>1</powerCapacity>
+        <headCapacity>1</headCapacity>
+        <shoulderCapacity>1</shoulderCapacity>
+        <offhandCapacity>1</offhandCapacity>
+        <powerEfficiencyThreshold>4</powerEfficiencyThreshold>
+      </li>
+      <li Class="Wartroopers.CompProperties_WartrooperRecovery" />
+      <li Class="Wartroopers.CompProperties_WartrooperHacking" />
+      <li Class="Wartroopers.CompProperties_WartrooperService" />
+    </comps>
+    <butcherProducts>
+      <Steel>20</Steel>
+    </butcherProducts>
+  </ThingDef>
+  <PawnKindDef>
+    <defName>WT_LegacyWartrooper</defName>
+    <label>Legacy Wartrooper</label>
+    <race>WT_LegacyWartrooper</race>
+    <combatPower>240</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Wartroopers/Chassis/Debug/TestWartrooper/Torso_South</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>3.5</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>
