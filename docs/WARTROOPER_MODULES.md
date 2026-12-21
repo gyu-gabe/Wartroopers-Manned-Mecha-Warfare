@@ -8,6 +8,8 @@ Weapon is owned only by the normal equipment tracker. Utility, Power, Head, Shou
 
 ## Effects and mounts
 
+This section describes the implemented raw-output debug budget. The future production design adds a chassis-dependent soft cap on effective reactor output and a varied catalog of real weapons and modules; see [WARTROOPER_GAMEPLAY_DESIGN.md](WARTROOPER_GAMEPLAY_DESIGN.md). Do not assume that soft cap or powered primary attack gating is implemented yet.
+
 The installed Thing is the only source of module identity. `installedHediff` and `poweredHediff` are disposable projections reconciled from ownership. Passive effects require an installed module and a live configured mount. Powered effects additionally require `IsModulePowered`.
 
 `RequiredAddonPower` sums positive `powerDraw` from every installed non-Power addon. When output covers that total, all valid powered projections may run. During a deficit every positive-draw module is unpowered together. Modules with zero or negative draw remain active while installed on a valid mount. No active flag, charge, fuel, heat, battery, or priority order is saved.
