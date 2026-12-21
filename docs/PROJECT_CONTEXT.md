@@ -19,7 +19,7 @@ native to RimWorld without requiring or advertising another content mod.
 The development baseline already implements the debug Wartrooper lifecycle,
 native controls, hostile combat and recovery, pilot and machine abilities,
 modular equipment, workshop service, anatomy, visual layers, livery and inspect UI.
-The next phase is conceptual design, first production content and regression QA.
+The agreed T0–T2 production design, tuning baseline, equipment catalog, faction integration, recurring enemy pilots and Abandoned Battlefield are now recorded in [WARTROOPER_GAMEPLAY_DESIGN.md](WARTROOPER_GAMEPLAY_DESIGN.md). The next phase is regression QA and first production content. T3 is explicitly deferred until after campaign playtesting.
 Use dedicated branches from main for development.
 
 The new identity includes the package ID `gyugaze.wartroopers`, the
@@ -90,7 +90,7 @@ The long-term intention is for mechs to become a major new pillar of RimWorld co
 
 The mod should eventually make battles feel closer to a tactical mecha setting than normal RimWorld infantry combat.
 
-Balance, progression, research, faction composition and large content variety are **future concerns**.
+Balance, progression, research, faction composition and production content are now specified for the first playable T0–T2 build in [WARTROOPER_GAMEPLAY_DESIGN.md](WARTROOPER_GAMEPLAY_DESIGN.md). These remain development work, not implemented features.
 
 The technical foundation is implemented as a development proof; the next priority is validating it and defining production content.
 
@@ -185,6 +185,8 @@ Those are outside the intended scope.
 ---
 
 ## 4. Add-ons / Loadout
+
+The original illustrative slot model below is historical. The production design uses the current six physical categories, one each, with distinct kit/standalone modules and the reactor efficiency soft cap specified in [WARTROOPER_GAMEPLAY_DESIGN.md](WARTROOPER_GAMEPLAY_DESIGN.md). Read Section 23 and the modules contract for implemented behavior.
 
 The loadout system should stay intentionally small and readable.
 
@@ -992,4 +994,4 @@ Wartrooper weapons are ordinary haulable and storable Things, but central equipm
 
 ## Compatibility-first core candidate
 
-The current implementation contract is in ARCHITECTURE.md and COMPATIBILITY_CORE.md. Wartrooper-native execution and pilot-owned state replace the earlier scoped spatial projection. Contained pilots receive ordinary temporal ticking with independent jobs suppressed. The subclass remains for local lifecycle safety; exact thingClass injection remains a stated compatibility boundary. VEF is an explicitly packaged framework adapter. VPE owner-dependent warmup is unsupported while embarked and its generated-lambda transpiler is removed. No production chassis, research, faction content or new balance is part of this milestone.
+The current implementation contract is in ARCHITECTURE.md and COMPATIBILITY_CORE.md. Wartrooper-native execution and pilot-owned state replace the earlier scoped spatial projection. Contained pilots receive ordinary temporal ticking with independent jobs suppressed. The subclass remains for local lifecycle safety; exact thingClass injection remains a stated compatibility boundary. VEF is an explicitly packaged framework adapter. VPE owner-dependent warmup is unsupported while embarked and its generated-lambda transpiler is removed. No production chassis, research, faction content or new balance was part of that core milestone. Production design is now recorded separately; its implementation and playtesting remain next.
