@@ -47,6 +47,13 @@ The 600 S / 20 C Legacy baseline intentionally replaces the rejected 300 S / 12 
 
 The research graph is a proposed implementation of the agreed tier/armament split. Preserve Machining → Industrial Wartroopers and Fabrication → Spacer Wartroopers I → Spacer Wartroopers II; Industrial as a prerequisite for Spacer I expresses the agreed foundational Legacy technology. The armament branches follow their respective chassis tier. No DLC research requirements, no T3 project. Standard role weapons are unlocked with their tier, while the extra weapons and standalone parts belong to the corresponding armaments branch; verify exact unlock mapping at Def authoring.
 
+### Production workshop and roles
+
+- **Wartrooper Fabricator:** dedicated crafting bench for all WT primary weapons and the five other physical module categories. Use ordinary recipes, bills and Crafting work; individual skill requirements, work amounts, building material costs and exact recipe timings are tuning values.
+- **Chassis assembly:** use Construction on the map; the production build job creates the exact new empty WartrooperPawn upon completion, rather than a bundled, automatically equipped pawn. The existing implementation has Construction-based maintenance, but production chassis construction itself still needs implementation.
+- **Docking Bay:** retain the existing separate station for accelerated repair, reconstruction, module service and boarding. It is also the workshop point for packing/unpacking player-owned empty machines (Section 6).
+- Crafting research gates fabrication, not lawful possession or operation of recovered or purchased higher-tier WT and compatible equipment. Preserve normal pilot, structural and module power conditions.
+
 ### Intrinsic properties (bare chassis)
 
 MoveSpeed in cells/s. HP is the structural part-health multiplier relative to the common Wartrooper body baseline, not a separate health pool. Armor is Sharp / Blunt / Heat; additive equipment armor expressed in percentage points (pp) is separate. The armor/movement numbers incorporate the final Rimsenal-inspired revisions (Fast Melee 95 sharp, Fast 100 sharp, Melee 4.9 speed and 145 sharp, Sniper 115 sharp, Psycast 110 sharp). Raid power is the initial fully operational combat unit estimate including a pilot and standard equipment, not an extra infantry charge.
@@ -299,6 +306,20 @@ The numbers are initial tuning targets pending real campaign balance, not a prom
 
 The faction distinctions are initial distribution guidance; exact per-tier weights are not finalized. Revisit availability thresholds and budget estimates during playtests. No T3 in first-build raid pools.
 
+### Generated enemy loadouts
+
+Initial per-unit kit policy, independent of raid composition weights:
+
+| Faction profile | Standard role kit | Randomized loadout |
+|---|---:|---:|
+| Organized military | 90% | 10% |
+| Conventional industrial / unidentified eligible faction | 80% | 20% |
+| Pirates and scavenger/raider groups | 60% | 40% |
+
+Generate standard loadouts from the chassis's actual recommended kit. In the randomized branch, select compatible physical parts from the faction's available technology, resources and role; preserve functional power budgets and a meaningful combat loadout. Avoid uniformly sampling every item regardless of role or tier. Evaluate combat cost within the original encounter budget; do not equip a cheap WT with uncharged high-tier equipment. Allocate the actual module Things once. Later recurrence restores the exact original machine, including any custom loadout, rather than rerolling it.
+
+Recognize faction context from explicit semantic data (e.g. vanilla pirate identity / faction definition backstory filters containing Pirate where applicable) and technology level, with a conservative fallback for unknown factions. Vanilla Factions Expanded Pirates' Junkers definition is an example that has Industrial techLevel and a Pirate backstory filter. Do not use permanentEnemy alone, or rely on arbitrary localized label substrings, and do not require another mod-specific patch for the default classifier. Exact inference and optional explicit override data are implementation details; factions lacking meaningful metadata fall back to the conventional profile, without a false compatibility guarantee. Research/material availability for NPC selection is an inferred tech/capability profile, not a simulated faction inventory.
+
 ### Persistent enemy pilot–machine identity
 
 An enemy that escapes while piloting a Wartrooper can later reappear piloting **that exact machine**, not a freshly generated replacement sharing the same name/Def. Preserve exact pilot Pawn, exact WartrooperPawn, physical installed things, damage and other relevant owned state through world transition and save/load. Track the actual relationship, which is not permanent gear or a copied visual profile. If an existing pilot is selected for an eligible later encounter, try to return their surviving WT as a valid affordable unit; do not create a second copy or teleport it out of another map/caravan/owner. Respect faction changes, death, capture, ejection, independent travel and destroyed chassis; a pilot who lost the old machine is not guaranteed a replacement. Conversely, a captured machine does not suddenly return to its former faction. Keep retention narrowly scoped to eligible escaped WT/pilots, bounded per faction as needed, and release stale reservations/retention when invalid. Exact history capacity and recurrence chance are tuning/implementation decisions, not a global pawn persistence overhaul.
@@ -332,7 +353,29 @@ Quest completion, hostility, flee logic, reward triggers, guard counts, map exit
 
 RimContractors is an example of a mod whose generated military contract maps should be able to gain Wartroopers if it invokes a compatible native combat group/site guard pipeline. General compatibility is conditional: mods that use that pipeline can potentially receive our units with no Wartroopers dependency or mod-specific edits; custom handpicked PawnKinds, bespoke generation, or off-map auto-resolved combat will need an explicit optional adapter or remain unchanged. Verify RimContractors's actual code/path before claiming support. Do not intercept every PawnGenerator call or advertise blanket compatibility. Do not require partners (or VE/Rimsenal). Keep a small internal WT selection/creation API and narrow optional adapters only where needed.
 
-## 6. Abandoned Battlefield — first-build standalone incident
+## 6. Logistics, field repair and trade
+
+### Field recovery: Repair until movable
+
+For an incapacitated recoverable WT, prioritize restoring its minimum functional physical state rather than immediately restoring every part. Add a contextual Construction order named **Repair until movable**. Use the exact existing health tracker and current mechanical disable rules: surviving Torso and Core are required; restore the Head Assembly and Cockpit where disabled, then the parts/injuries affecting Moving until the real mechanical disable gates clear. Recompute after each real repair/reconstruction; do not assume an intact leg alone guarantees a mobile WT. Prioritize required repairs and reconstruction across both Construction job pathways, not just highest HP or largest wound. Keep exact target and material binding, and normal work and physical reconstruction costs. If the necessary material is unavailable or work becomes unsafe/unreachable, leave the order blocked/cancelable and show the reason rather than performing free repairs or prioritizing unrelated minor damage.
+
+Once the chassis is structurally able to operate/move again, stop the targeted order even if secondary damage remains; normal maintenance can resume later under the player's normal work settings. The machine still requires a real pilot to move; the order must not wait forever for an empty cockpit to gain a pilot or fabricate a pilot. Enemy ownership must be converted via normal hacking where applicable. No missing Torso/Core resurrection. No ordinary WT-to-WT pickup or generic manual carrying of disabled machines in field sites in the initial release. Bring an engineer, reconstruction materials and sufficient pilots to return recovered WT. Return via the native caravan/world route while piloted; preserve exact machine, pilot and physical modules.
+
+### Packed Wartrooper: workshop storage and cargo
+
+An empty WT may be packed into a physical traded/haulable item, **Packed Wartrooper**, from a usable player-owned Docking Bay. The dock requirement represents workshop equipment for handling a machine and keeps ordinary field salvage from bypassing repair; no instant arbitrary-location pack command or generic pickup. A WT that is already positioned on a valid bay can conceptually be packed even if mechanically incapacitated, because it need not walk out of the bay. This is a workshop handling allowance, not a way for one WT to carry a downed WT from a battlefield. Do not make it a free field evacuation shortcut (temporary-map construction/placement loopholes should be reviewed in playtesting). If a field wreck cannot get to the facility, repair it until movable first. No occupied cockpit may be packed, sold or treated as cargo; disembark explicitly before packing. A Packed WT can represent a fully kitted, partially kitted or bare chassis in any preserved repairable condition.
+
+A packed item owns the **actual original WartrooperPawn**, including its exact body condition, equipment, nonweapon ThingOwners, module-owned abilities/cooldowns, name, livery and identity. It must not snapshot its loadout then replace it with a generated copy. One direct owner at every step; do not leave the unspawned machine registered as a second world/map pawn or create a second copy when unpacking. Trade, forced destruction, save/load, haul, drop, caravan loading/unloading and site exit must preserve or dispose of that exact existing state safely. No active combat, boarding, or service on a packed machine. Unpacking on a safe valid space returns the exact WT, without resetting health or forcibly spawning an operator. NPC stock may be generated directly as packed cargo; after purchase, the package is player-owned and the machine is empty and lawfully operable after deployment (no hacking requirement for legitimate sale). Validate the native ThingHolder path before promising this feature is compatible with all cargo/trade mods.
+
+The package is non-stackable, mass equals the physical machine plus its installed modules and relevant packing mass, and capacity follows actual caravan payload rules; never assign the capacity of an unpacked WT to the same caravan while it is cargo. Use standard item transfer and cargo interfaces where practical so ordinary pack animals/caravans and vehicle cargo systems may handle it. Vanilla Vehicles Expanded compatibility is an intended consequence if its actual cargo pipeline accepts this item and mass; test loading, travel, unloading and deploy from cargo before claiming support. No VVE dependency or bespoke vehicle framework.
+
+### Trade and inspection
+
+Sell/buy individual compatible parts and primary weapons, bare packed chassis, partially equipped or fully equipped packed machines. Availability and stock rarity depend on trader kind and faction technology/capability (Industrial mainly T0, Spacer T1/T2), not arbitrary storyteller-imposed access; apply suitable trader-kind fallback when there is no faction, and keep T3 absent. Combat/equipment traders and relevant settlements/ships are the natural initial stock sources. A merchant does not have to bring a pilot or walk an inert WT around the map. Normal trading eligibility, prices, negotiation and cargo limits apply. Packed chassis market price should reflect the actual chassis, structural condition and installed physical modules (including quality/condition as applicable), without double-counting components or encouraging packing/unpacking price exploits. Exact stock weights, valuation adjustment, mass, packing work and costs are balancing values.
+
+Expose the six actual module slots, chassis, condition and relevant total cargo mass/value in the trade item's inspection, including visible empty slots; reuse the existing WT information interface in a read-only presentation where practical. Do not allow loadout edits or direct machine orders inside a trader's stock. Selling a packed machine uses ordinary item transfer rather than directly invoking ordinary pawn trade logic that may strip carried equipment. It must transfer only the exact unpiloted machine and installed parts. Buying and unpacking a full machine enables use even if the buyer has not researched fabrication, as with recovered equipment.
+
+## 7. Abandoned Battlefield — first-build standalone incident
 
 The only new bespoke incident/quest planned for the first playable build. Make it rare across the campaign but with a substantially elevated probability in the early-to-mid game and near the player's colony on the world map. The idea is a genuine chance to obtain a first WT before native manufacturing research, not guaranteed progression or a free combat-ready unit. Use a nearby map site with abandoned, damaged/disabled, unpiloted recoverable Wartroopers (primarily T0/T1), with missing or incomplete equipment and scattered parts/armaments as possible salvage. No T3. T2 should not dominate this early-mid reward; if used later, keep it rare. No mandatory additional threat or recurring bespoke patrol event is defined.
 
@@ -340,13 +383,13 @@ The event creates exact persistent physical machines and parts, not abstract loo
 
 Other earlier proposed stand-alone events (Armored Patrol, Military Contract, Emergency Landing) are not first-build requirements. Their gameplay is better expressed through vanilla-/mod-generated encounters or revisited with the T3 reward/event design later.
 
-## 7. Implementation order and acceptance
+## 8. Implementation order and acceptance
 
 1. Validate the current RimWorld 1.6 baseline on its own before extending it. The rename is already integrated; no implementation is implied by this document.
-2. Implement the first production vertical slice (Legacy chassis craft empty, separately craft/install its kit, research, pilot, combat, recover/hack, service, save/load). Use placeholder original debug art until the planned art is authored. Exercise the soft cap, powered primary gating, native pilot/chassis remains operational on a deficit, exact item/ability state, structural mounts and category/visual eligibility.
+2. Implement the first production vertical slice (Legacy chassis assembled empty by Construction, separately craft its kit at the Wartrooper Fabricator and install it, research, pilot, combat, recover/hack, service, save/load). Use placeholder original debug art until the planned art is authored. Exercise the soft cap, powered primary gating, native pilot/chassis remains operational on a deficit, exact item/ability state, structural mounts and category/visual eligibility.
 3. Author production chassis, individual recipes, stats, native abilities, modular content, and research in manageable batches. Use the same core APIs; test complete kit power, balance of armor stacking, hard counters, cross-specialization loadouts and progression. No T3 yet.
 4. Integrate mixed generated raids within point budget, then persistent returning pilot + exact WT, then deployed/standby site guards and timed hostile boarding. Verify Quest/Lord accounting and compatibility. Include allied and vanilla site types using applicable native paths.
-5. Implement the rare Abandoned Battlefield and verify retrieval via caravan/world ownership. Test with the user's actual mod list, including optional content mods that generate military encounters, before claiming compatibility.
+5. Implement Repair until movable, packed-machine workshop storage/trade/transport and the rare Abandoned Battlefield; verify recovery and retrieval via caravan/world ownership. Test with the user's actual mod list, including optional content mods that generate military encounters, before claiming compatibility.
 6. Play a real campaign, review wealth/raid progression and costs, role diversity, encounter frequency, combat viability of ordinary infantry/Warcaskets, pilot survival/ejection, and recovery economics. Tune the initial numbers; reserve rare T3 content for after that.
 
 Regression/acceptance scenarios beyond the existing core checklist:
@@ -356,6 +399,9 @@ Regression/acceptance scenarios beyond the existing core checklist:
 - Real hostile pilot escapes, save/reload, reappears with the identical functioning WT and loadout; destroy/capture/eject/separate as counterexamples. No duplicated or leaked world pawns.
 - Standby pilot approaches/boards assigned WT on alert; interrupt with path failure, pilot incapacitation or capture/destroy the chassis; save/load before and during boarding. Check Lord membership, enemy counts, flee/quest success, ejection, hacking and map cleanup.
 - Guarded base, Bandit Camp, guarded Item Stash, caravan encounter, reinforcements, conventional encounter with no WT, and optional mod-generated site where compatible. Quest rewards and original event logic remain correct.
+- Repair until movable with critical damage and noncritical damage together: stop at movement-ready condition, no invented pilot, no material bypass; test a blocked reconstruction and normal further workshop repairs.
+- Pack/unpack a bare and fully equipped WT, including an already docked incapacitated machine; reject an occupied cockpit or arbitrary field packing. Verify exact identity, condition, cooldown, inventory ownership and cargo mass across save/load, trading and caravans. Reject overcapacity cargo; test VVE optionally.
+- Generated randomized kits stay role-, tech- and budget-appropriate, and pirate/unknown faction profiles use their respective probabilities. Recurring machines never reroll gear.
 - Abandoned Battlefield near colony: no auto-equipping or resurrection, recover exact items and chassis, return to colony and restore functionality. Confirm it is suitably rare yet comparatively favored early-mid.
 - Review visuals on actual mod list and art across all layers. Maintain native controls rather than replacing the basic RimWorld combat UI.
 
