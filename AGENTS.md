@@ -4,7 +4,7 @@
 
 WARTROOPERS: Manned Mecha Warfare is an original RimWorld 1.6 mod about pilotable humanoid mecha.
 
-Read `docs/PROJECT_CONTEXT.md` and `docs/ARCHITECTURE.md` before changing core behavior.
+Read `docs/PROJECT_CONTEXT.md` and `docs/ARCHITECTURE.md` before changing core behavior. For production content and faction integration, read `docs/WARTROOPER_GAMEPLAY_DESIGN.md`: it records the agreed T0–T2 gameplay design and distinguishes starting balance targets from the currently implemented debug baseline. T3 is not in the first playable build.
 
 ## Non-negotiable architecture
 
@@ -23,7 +23,7 @@ Read `docs/PROJECT_CONTEXT.md` and `docs/ARCHITECTURE.md` before changing core b
 - installed Wartrooper add-ons are physical Things; the vanilla equipment tracker is the sole owner of the installed Weapon, and removal, downing, recovery, hacking, world transfer and destruction must preserve exact item identity without DefName replacement, duplicate ownership or silent fabrication
 - loadout category eligibility is explicit through `WartrooperAddonExtension`; ordinary weapons and Utility/Power add-ons must never enter the Weapon slot merely because they have compatible RimWorld equipment metadata
 - Utility and Power are physical Things in separate `CompWartrooperLoadout` ThingOwners; Weapon remains exclusively in `Pawn_EquipmentTracker`, and all three owners must participate in Verse ownership traversal without duplicate serialization
-- addon power is a static derived budget: Power provides capacity, Utility consumes it, and insufficient power disables only the Utility effect; core Wartrooper operation, Wartrooper abilities and pilot abilities do not require or consume addon power
+- addon power is a static derived budget: Power provides capacity, positive-draw non-Power modules consume it, and insufficient power disables powered module effects while leaving valid passive effects intact; core Wartrooper operation, Wartrooper abilities and pilot abilities do not require or consume addon power
 - Utility active state is never serialized; derive it from the exact installed Utility, exact installed Power and their `WartrooperAddonExtension` metadata
 - Wartrooper UI reads the exact selected `WartrooperPawn`, cockpit pilot and physical loadout objects on demand; never cache or serialize copied presentation state
 - contained-pilot UI must use the real Pawn without temporary spawn/despawn, and hostile or factionless Wartrooper inspection stays read-only
@@ -98,6 +98,8 @@ Do not depend on or copy Coventech internals.
 Legacy Coventech-based code is behavioral/edge-case reference only.
 
 ## Scope
+
+The production soft cap, distinct equipment catalog, natural faction/site integration and persistent returning enemy machines are planned in the gameplay design. Keep unresolved values explicit and do not claim planned behavior is already implemented.
 
 The core systems are already integrated in the baseline. Preserve their behavior while planning production content; avoid adding future systems during a rebrand or regression fix.
 
