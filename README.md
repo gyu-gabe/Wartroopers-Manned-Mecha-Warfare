@@ -7,8 +7,10 @@ modules, equipment, health, jobs and native rendering provide the machine.
 The current content is development proof: Debug Wartrooper, weapons, Reactor/Weak
 Cell, Helmet, Shoulder System, Mobility Booster, Shield, Beam Sword and Overdrive.
 The Reactor is a static addon-capacity fixture, not final core power simulation.
-Production chassis, research, general faction integration and balance are later
-milestones.
+Production chassis, research, faction integration and balance are planned but not
+implemented. See [WARTROOPER_GAMEPLAY_DESIGN.md](docs/WARTROOPER_GAMEPLAY_DESIGN.md)
+for the T0–T2 campaign design, 111-design catalog, progression and world integration.
+T3 is deferred until after gameplay testing.
 
 Wartroopers are a standalone addition to planetary warfare in the RimWorld
 setting. A colony can field them, recover them from the battlefield, or rely on
