@@ -276,9 +276,8 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>45</Steel>
+      <Steel>50</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
-      <Silver>10</Silver>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">
@@ -335,8 +334,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>75</Steel>
-      <Uranium>20</Uranium>
+      <Steel>140</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <modExtensions>
@@ -397,8 +395,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>80</Steel>
-      <Uranium>15</Uranium>
+      <Steel>125</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <modExtensions>
@@ -445,8 +442,7 @@
     </recipeMaker>
     <costList>
       <Steel>60</Steel>
-      <ComponentIndustrial>3</ComponentIndustrial>
-      <Silver>30</Silver>
+      <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">
@@ -487,9 +483,8 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>100</Steel>
-      <Uranium>40</Uranium>
-      <ComponentIndustrial>5</ComponentIndustrial>
+      <Steel>160</Steel>
+      <ComponentIndustrial>9</ComponentIndustrial>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">
@@ -530,8 +525,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>80</Steel>
-      <Uranium>20</Uranium>
+      <Steel>145</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <modExtensions>
@@ -657,8 +651,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>100</Steel>
-      <Uranium>30</Uranium>
+      <Steel>195</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <modExtensions>
@@ -784,8 +777,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>100</Steel>
-      <Uranium>30</Uranium>
+      <Steel>195</Steel>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">
@@ -876,8 +868,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>120</Steel>
-      <Uranium>30</Uranium>
+      <Steel>215</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <modExtensions>
@@ -962,9 +953,8 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>60</Steel>
-      <Uranium>20</Uranium>
-      <ComponentIndustrial>3</ComponentIndustrial>
+      <Steel>90</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">
@@ -1005,9 +995,8 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>160</Steel>
-      <Uranium>80</Uranium>
-      <ComponentIndustrial>8</ComponentIndustrial>
+      <Steel>280</Steel>
+      <ComponentIndustrial>16</ComponentIndustrial>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">

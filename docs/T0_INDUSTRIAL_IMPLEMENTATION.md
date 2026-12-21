@@ -13,7 +13,7 @@ external mod is required.
 - **Industrial Armaments** (800, Industrial Wartroopers): the other four
   weapons and ten standalone modules.
 - The Legacy is an ordinary Construction designation, not a bill. Pays
-  600 steel, 40 uranium and 20 industrial components; Construction 8,
+  600 steel and 28 industrial components; Construction 8,
   36,000 work. Completion exchanges the construction building for a new
   unpiloted Legacy Pawn with all six slots empty. No equipment is created.
 - Fabricator: 200 steel, 8 industrial components, 350 W, Construction 5,
@@ -25,6 +25,12 @@ external mod is required.
   five. It is now gated by Industrial Wartroopers.
 
 ## Authored content
+
+The T0 economy uses only steel and industrial components for all direct
+production recipes. The complete Legacy with its recommended kit, excluding
+buildings, costs 1,295 steel and 51 components. The revised recipes retain
+approximately the previous total ingredient market value while removing
+uranium and silver as early progression requirements.
 
 All chassis stats, material costs, primary weapon damage/bursts/AP/range,
 module draws and armor/speed/capacity effects follow the GDD. Raw power is

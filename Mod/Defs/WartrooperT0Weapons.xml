@@ -387,8 +387,7 @@
       </skillRequirements>
     </recipeMaker>
     <costList>
-      <Steel>190</Steel>
-      <Uranium>25</Uranium>
+      <Steel>270</Steel>
     </costList>
     <modExtensions>
       <li Class="Wartroopers.WartrooperAddonExtension">

@@ -19,20 +19,24 @@ Research unlocks an Industrial Legacy platform, followed by Spacer T1 branches a
 
 S = Steel; P = Plasteel; U = Uranium; C = Component; A = Advanced Component; G = Gold; Si = Silver; J = Jade. Unlisted vanilla materials cost zero. No special invented crafting resources. The specialization-specific recipe table replaces the old uniform-per-tier recipe rule; Balanced is the reference anchor. Resource scarcity should encourage players to consider a different specialization without requiring DLC or a rare bespoke metal.
 
+**Material progression (revised):** T0 recipes use only steel and industrial components, including all weapons, modules, the fabrication bench and docking bay. T1 adds uranium, plasteel and advanced components. A T1 Heavy Sniper chassis and its entire recommended kit use uranium as their sole direct spacer structural metal; Fast Melee uses plasteel instead; Balanced deliberately mixes both across the chassis and kit. Standalone armaments follow their own role: mass/armor/impact favor uranium, agility/precision/light structures favor plasteel. T2 extends that same material logic, allowing gold/silver in advanced control/electronic systems and jade in the psychic specialization; heavy and melee designs may combine metals where the design warrants it. These rules concern direct recipe ingredients, not the indirect resources used to craft vanilla advanced components. Recovered or purchased equipment remains installable irrespective of production tier.
+
+Use approximate vanilla ingredient market values (steel 1.9, uranium 6, plasteel 9, component 32, silver 1 and gold 10) as a starting point for replacements, with rounded amounts and appropriate material types. The replacement of the Legacy's 40 uranium by 8 components is specifically agreed (240 versus 256 silver-equivalent). No guarantee of equal acquisition difficulty; the scarcity change is intentional. Do not use price-equivalence to erase genuine role/material differences.
+
 | Tier | Chassis role | S | P | U | C | A | G | Si | J |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| T0 Industrial | Legacy | 600 | 0 | 40 | 20 | 0 | 0 | 0 | 0 |
-| T1 Spacer | Balanced | 650 | 200 | 40 | 24 | 4 | 0 | 0 | 0 |
-| T1 Spacer | Fast Melee | 500 | 230 | 0 | 30 | 4 | 0 | 150 | 0 |
-| T1 Spacer | Heavy Sniper | 800 | 120 | 120 | 20 | 4 | 20 | 0 | 0 |
-| T2 Spacer | Balanced | 1000 | 500 | 100 | 36 | 12 | 0 | 0 | 0 |
+| T0 Industrial | Legacy | 600 | 0 | 0 | 28 | 0 | 0 | 0 | 0 |
+| T1 Spacer | Balanced | 650 | 120 | 160 | 24 | 4 | 0 | 0 | 0 |
+| T1 Spacer | Fast Melee | 500 | 230 | 0 | 35 | 4 | 0 | 0 | 0 |
+| T1 Spacer | Heavy Sniper | 800 | 0 | 300 | 26 | 4 | 0 | 0 | 0 |
+| T2 Spacer | Balanced | 1000 | 300 | 400 | 36 | 12 | 0 | 0 | 0 |
 | T2 Spacer | Melee | 1000 | 400 | 220 | 40 | 10 | 0 | 350 | 0 |
 | T2 Spacer | Fast | 600 | 650 | 0 | 36 | 10 | 0 | 300 | 0 |
-| T2 Spacer | Heavy | 1500 | 300 | 450 | 32 | 6 | 0 | 0 | 0 |
+| T2 Spacer | Heavy | 1500 | 200 | 600 | 32 | 6 | 0 | 0 | 0 |
 | T2 Spacer | Sniper | 900 | 400 | 80 | 28 | 14 | 100 | 0 | 0 |
 | T2 Spacer | Psycast | 750 | 350 | 0 | 28 | 14 | 80 | 0 | 300 |
 
-The 600 S / 20 C Legacy baseline intentionally replaces the rejected 300 S / 12 C proposal. Keep material specialization; e.g. uranium for armor and impact-resistant structure, plasteel for lighter spacer structures, silver/gold for electronic/conductive systems, jade for the psychic specialization. Research names and initial costs are below; fabrication work, skill requirements and economy of recovery still need implementation tuning. Do not collapse the recipes into a uniform tier cost.
+The 600 S / 28 C Legacy baseline intentionally replaces the rejected 300 S / 12 C proposal and the interim 600 S / 40 U / 20 C recipe. The complete recommended Legacy (chassis plus six separately fabricated standard modules) costs 1295 S / 51 C, excluding buildings. Preserve the above material progression. Research names and initial costs are below; fabrication work, skill requirements and economy of recovery still need implementation tuning. Do not collapse the recipes into a uniform tier cost.
 
 ### Research graph (initial costs)
 
@@ -50,7 +54,7 @@ The research graph is a proposed implementation of the agreed tier/armament spli
 ### Production workshop and roles
 
 - **Wartrooper Fabricator:** dedicated crafting bench for all WT primary weapons and the five other physical module categories. Use ordinary recipes, bills and Crafting work; individual skill requirements, work amounts, building material costs and exact recipe timings are tuning values.
-- **Chassis assembly:** use Construction on the map; the production build job creates the exact new empty WartrooperPawn upon completion, rather than a bundled, automatically equipped pawn. The existing implementation has Construction-based maintenance, but production chassis construction itself still needs implementation.
+- **Chassis assembly:** use Construction on the map; the production build job creates the exact new empty WartrooperPawn upon completion, rather than a bundled, automatically equipped pawn. The first T0 implementation authors Construction-based Legacy assembly; runtime verification is pending.
 - **Docking Bay:** retain the existing separate station for accelerated repair, reconstruction, module service and boarding. It is also the workshop point for packing/unpacking player-owned empty machines (Section 6).
 - Crafting research gates fabrication, not lawful possession or operation of recovered or purchased higher-tier WT and compatible equipment. Preserve normal pilot, structural and module power conditions.
 
@@ -120,17 +124,17 @@ Dmg shown per hit × burst count where applicable; AP is armor penetration; rang
 | T0 | Heavy Pistol | general | 19 | 20 | 20 | 0 | 90S 2C |
 | T0 | Combat Shotgun | general | 40 | 15 | 19 | 0 | 140S 3C |
 | T0 | Autocannon | general | 18×3 | 30 | 29 | 0 | 200S 4C |
-| T0 | Industrial Blade | melee | 30 | 40 | melee | 0 | 190S 25U |
+| T0 | Industrial Blade | melee | 30 | 40 | melee | 0 | 270S |
 | T1 | Battle Rifle | Balanced | 24×3 | 45 | 34 | 0 | 240S 50P 7C |
-| T1 | Beam Saber | Fast Melee | 36 | 55 | melee | 2 | 100S 100P 6C 2A 10G |
-| T1 | Anti-Materiel Rifle | Heavy Sniper | 58 | 80 | 46 | 1 | 300S 60P 60U 8C 1A |
+| T1 | Beam Saber | Fast Melee | 36 | 55 | melee | 2 | 100S 100P 9C 2A |
+| T1 | Anti-Materiel Rifle | Heavy Sniper | 58 | 80 | 46 | 1 | 300S 150U 8C 1A |
 | T1 | Compact SMG | general | 15×5 | 25 | 23 | 0 | 140S 35P 6C |
-| T1 | Machine Gun | general | 13×10 | 20 | 27 | 0 | 300S 60P 10C |
-| T1 | Grenade Launcher | general | 40 | 25 | 30 | 0 | 220S 50P 6C |
+| T1 | Machine Gun | general | 13×10 | 20 | 27 | 0 | 300S 90U 10C |
+| T1 | Grenade Launcher | general | 40 | 25 | 30 | 0 | 220S 25P 40U 6C |
 | T2 | Pulse Rifle | Balanced | 28×3 | 55 | 35 | 2 | 200S 120P 10C 3A 20G |
 | T2 | Vibro Greatblade | Melee | 55 | 65 | melee | 2 | 120S 160P 80U 8C 2A |
 | T2 | Pulse Carbine | Fast | 19×4 | 40 | 26 | 1 | 140S 100P 8C 2A 10G |
-| T2 | Siege Cannon | Heavy | 65 | 45 | 42 | 2 | 400S 140P 100U 12C 3A |
+| T2 | Siege Cannon | Heavy | 65 | 45 | 42 | 2 | 400S 80P 190U 12C 3A |
 | T2 | Rail Lance | Sniper | 85 | 95 | 49 | 3 | 280S 180P 80U 10C 4A 40G |
 | T2 | Resonance Rifle | Psycast | 24×3 | 50 | 32 | 2 | 160S 120P 8C 2A 20G 40J |
 | T2 | Charge Lance | general | 40×2 | 85 | 36 | 3 | 220S 150P 40U 10C 3A |
@@ -225,22 +229,22 @@ The raw outputs are given in the standard kit table. Other unrecovered secondary
 
 #### Standard-kit recipes (per individual item; not combined)
 
-The recovered material recipes are listed by item slot in each row. A TBD is genuinely missing from the recovered design (not a free module). The Tactical Computer recipe is the earlier recorded recipe; it needs confirmation that the revision preserved it. 
+The revised material recipes are listed by item slot in each row. The Tactical Computer recipe and previously unrecovered Assault Helm, Backup Pulse Pistol and Resonance Rod recipes now have provisional initial tuning values consistent with the revised material policy. These are economy proposals for playtesting, not finalized combat statistics.
 
 | Tier/role | Head | Shoulder | Offhand | Utility | Power |
 |---|---|---|---|---|---|
-| T0 Legacy | 45S 2C 10Si | 75S 20U 2C | 80S 15U 2C | 60S 3C 30Si | 100S 40U 5C |
-| T1 Balanced | 75S 25P 4C | 60S 30P 4C 50Si | 60S 25P 3C | 30S 25P 4C 1A 10G (verify) | 125S 60P 50U 6C 1A |
-| T1 Fast Melee | 55S 25P 3C 1A | 50S 40P 4C 50Si | 60S 30P 15U 2C | 65S 35P 4C 40Si | 75S 85P 20U 7C 1A 60Si |
-| T1 Heavy Sniper | 50S 35P 4C 20G | 70S 35P 4C 10G | 100S 25P 40U 3C | 100S 40P 40U 3C | 180S 65P 100U 8C 2A |
+| T0 Legacy | 50S 2C | 140S 2C | 125S 2C | 60S 4C | 160S 9C |
+| T1 Balanced | 75S 25P 4C | 60S 30P 6C | 60S 25P 3C | 30S 25P 7C 1A | 125S 60P 50U 6C 1A |
+| T1 Fast Melee | 55S 25P 3C 1A | 50S 40P 6C | 60S 40P 2C | 70S 35P 5C | 75S 100P 9C 1A |
+| T1 Heavy Sniper | 50S 55U 10C | 70S 55U 7C | 100S 80U 3C | 100S 100U 3C | 180S 200U 8C 2A |
 | T2 Balanced | 40S 25P 4C 2A 10G | 100S 60P 6C 1A | 50S 60P 4C 1A | 45S 60P 5C 2A 20G | 200S 120P 90U 10C 3A |
-| T2 Melee | TBD | 110S 40P 60U 4C | 100S 50P 60U 4C | 90S 60P 35U 5C 1A | 180S 80P 140U 9C 2A |
-| T2 Fast | 50S 60P 5C 2A 20G | 65S 65P 6C 1A 80Si | 40S 60P 4C 1A | 65S 55P 5C 1A 80Si | 100S 160P 30U 10C 2A 20G |
-| T2 Heavy | 70S 50P 35U 4C 1A | 160S 85P 8C 2A | 160S 50P 90U 4C | 160S 80P 70U 4C | 300S 160P 160U 12C 4A |
-| T2 Sniper | 45S 60P 5C 2A 35G | 70S 55P 5C 1A 20G | TBD | 50S 50P 5C 2A 30G | 160S 130P 75U 10C 3A 40G |
-| T2 Psycast | 40S 35P 3C 2A 10G 60J | 70S 40P 5C 2A 10G 60J | TBD | 45S 50P 5C 2A 10G 80J | 150S 110P 50U 10C 3A 30G 100J |
+| T2 Melee | 80S 70P 40U 4C | 110S 40P 60U 4C | 100S 50P 60U 4C | 90S 60P 35U 5C 1A | 180S 80P 140U 9C 2A |
+| T2 Fast | 50S 60P 5C 2A 20G | 65S 65P 6C 1A 80Si | 40S 60P 4C 1A | 65S 55P 5C 1A 80Si | 100S 180P 10C 2A 20G |
+| T2 Heavy | 70S 25P 75U 4C 1A | 160S 45P 60U 8C 2A | 160S 25P 130U 4C | 160S 40P 130U 4C | 300S 100P 250U 12C 4A |
+| T2 Sniper | 45S 60P 5C 2A 35G | 70S 55P 5C 1A 20G | 80S 50P 5C 1A 10G | 50S 50P 5C 2A 30G | 160S 130P 75U 10C 3A 40G |
+| T2 Psycast | 40S 35P 3C 2A 10G 60J | 70S 40P 5C 2A 10G 60J | 50S 60P 4C 1A 10G 20J | 45S 50P 5C 2A 10G 80J | 150S 110P 50U 10C 3A 30G 100J |
 
-Remaining specifically unrecovered recipes: Assault Helm, Backup Pulse Pistol and Resonance Rod. All other standard recipes above are preserved as the working numerical baseline.
+All standard kit recipes now have a starting material budget. The newly assigned T2 recipes remain provisional; resolve their outstanding gameplay effect fields before coding those modules.
 
 ### Standalone modules (additional, two per nonweapon slot per tier)
 
@@ -248,26 +252,26 @@ S/P/U/C/A/G/Si/J use the resource notation above. Draw column is power consumpti
 
 | Tier | Slot | Module | Effect | Draw/output | Recipe |
 |---|---|---|---|---:|---|
-| T0 | Head | Armored Hood | Head +18pp Sharp/+20pp Blunt/+10pp Heat, −10% Sight | 0 | 80S 20U 2C |
+| T0 | Head | Armored Hood | Head +18pp Sharp/+20pp Blunt/+10pp Heat, −10% Sight | 0 | 145S 2C |
 | T0 | Head | Smoke Visor | Manual smoke cloud | 1 | 50S 4C |
-| T0 | Shoulder | Spaced Pauldrons | Local +15pp Sharp/+15pp Blunt/+20pp Heat, −0.15 speed | 0 | 100S 30U 2C |
+| T0 | Shoulder | Spaced Pauldrons | Local +15pp Sharp/+15pp Blunt/+20pp Heat, −0.15 speed | 0 | 195S 2C |
 | T0 | Shoulder | Auxiliary Machine Gun | Manual 6×5 burst | 0 | 100S 4C |
-| T0 | Offhand | Impact Hammer | 25 Blunt, 40% AP | 0 | 100S 30U |
+| T0 | Offhand | Impact Hammer | 25 Blunt, 40% AP | 0 | 195S |
 | T0 | Offhand | Secondary Pistol | Manual 2×16 | 0 | 75S 2C |
-| T0 | Utility | Riveted Plating | Global +6pp Sharp/+8pp Blunt/+5pp Heat; −0.15 speed | 0 | 120S 30U 2C |
+| T0 | Utility | Riveted Plating | Global +6pp Sharp/+8pp Blunt/+5pp Heat; −0.15 speed | 0 | 215S 2C |
 | T0 | Utility | Cargo Frame | +35% carrying capacity | 0 | 90S 2C |
-| T0 | Power | Compact Cell | Light alternative | out 2 | 60S 20U 3C |
-| T0 | Power | Oversized Reactor | −0.25 speed | out 6 | 160S 80U 8C |
-| T1 | Head | Flash Array | Reduces nearby enemies' Sight | 1 | 40S 25P 4C 15Si |
-| T1 | Head | Insulated Helm | Head +10pp Sharp/+35pp Heat | 0 | 55S 50P 35U 3C |
+| T0 | Power | Compact Cell | Light alternative | out 2 | 90S 5C |
+| T0 | Power | Oversized Reactor | −0.25 speed | out 6 | 280S 16C |
+| T1 | Head | Flash Array | Reduces nearby enemies' Sight | 1 | 50S 25P 4C |
+| T1 | Head | Insulated Helm | Head +10pp Sharp/+35pp Heat | 0 | 55S 110U 3C |
 | T1 | Shoulder | Rocket Rack | Manual rocket, 35 explosive damage | 2 | 120S 45P 6C |
-| T1 | Shoulder | Deflection Pauldrons | Local +20pp Sharp/+15pp Blunt/+10pp Heat, −0.15 speed | 0 | 100S 60P 40U 3C |
+| T1 | Shoulder | Deflection Pauldrons | Local +20pp Sharp/+15pp Blunt/+10pp Heat, −0.15 speed | 0 | 100S 130U 3C |
 | T1 | Offhand | Parrying Blade | 30 melee damage, 45% AP, +10% dodge | 1 | 60S 70P 4C 1A |
 | T1 | Offhand | Smoke Launcher | Manual smoke | 1 | 65S 25P 4C |
 | T1 | Utility | Stabilizer Core | −30% stagger duration | 1 | 65S 45P 5C |
 | T1 | Utility | Ceramic Lining | Global +10pp Sharp/+12pp Blunt/+20pp Heat, −0.2 speed | 0 | 100S 80P 30U 3C |
-| T1 | Power | Lightweight Cell | +0.2 speed | out 4 | 60S 80P 20U 5C 1A |
-| T1 | Power | Armored Reactor | Torso armor bonus (amount TBD); −0.2 speed | out 8 | 200S 70P 100U 8C 2A |
+| T1 | Power | Lightweight Cell | +0.2 speed | out 4 | 60S 95P 5C 1A |
+| T1 | Power | Armored Reactor | Torso armor bonus (amount TBD); −0.2 speed | out 8 | 200S 205U 8C 2A |
 | T2 | Head | Hardened Electronics | −50% EMP stun duration | TBD | 50S 60P 5C 2A 20G |
 | T2 | Head | Close Defense Array | Manual 6×8 burst | TBD | 100S 70P 8C 2A |
 | T2 | Shoulder | Fortress Pauldrons | Local +25pp Sharp/+20pp Blunt/+15pp Heat, −0.3 speed | TBD | 180S 100P 120U 5C |

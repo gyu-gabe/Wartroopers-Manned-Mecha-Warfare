@@ -112,8 +112,7 @@
     </statBases>
     <costList>
       <Steel>600</Steel>
-      <Uranium>40</Uranium>
-      <ComponentIndustrial>20</ComponentIndustrial>
+      <ComponentIndustrial>28</ComponentIndustrial>
     </costList>
     <researchPrerequisites>
       <li>WT_IndustrialWartroopers</li>
