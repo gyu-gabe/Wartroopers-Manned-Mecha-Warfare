@@ -2,6 +2,8 @@
 
 ## Production contract
 
+The implemented service behavior below predates the planned `Repair until movable` field recovery order and workshop-only packed-Wartrooper storage/trade flow. See [WARTROOPER_GAMEPLAY_DESIGN.md](WARTROOPER_GAMEPLAY_DESIGN.md#6-logistics-field-repair-and-trade) for the new gameplay contracts. Those features are not implemented yet; preserve the real Pawn/Thing ownership and exact repair target semantics when extending them.
+
 Wartrooper maintenance is Construction work against the existing `WartrooperPawn` and its normal health tracker. There is no service HP, reconstructed-body mirror, saved disable flag, or free production recovery path.
 
 Ordinary damage costs work only. `WorkGiver_RepairWartrooper` automatically considers living idle player Wartroopers in Home Area; forced work may operate outside Home Area. It chooses the highest-severity real injury with body order as a stable tiebreaker, applies `ConstructionSpeed`, awards Construction XP, and reduces that injury's actual severity. Wartroopers have zero biological natural-healing factor.
